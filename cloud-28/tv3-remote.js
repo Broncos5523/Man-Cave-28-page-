@@ -26,6 +26,7 @@ var desired=null,held='',frame=null,missingLogged=false,hasFirstCommand=false,ge
 // The approved wrestling player is already portrait 9:16 and has its own
 // rotation. Keep its inner rotation OFF; the existing Onn outer stage handles it.
 var externalUrls={
+ 'gta-map':'https://broncos5523.github.io/left-right-/gta-vi-leonida-map.html?display=portrait',
  wrestling:'https://broncos5523.github.io/Inside-the-squared-circle/staging/?view=tv&mode=active&rotate=none',
  upcoming:'https://caveup.pages.dev/',
  live:'https://testcave.pages.dev/'
@@ -60,7 +61,7 @@ function reconcile(){
  if(!frame){
   frame=document.createElement('iframe');
   frame.id='mc-tv3-single-board';
-  frame.title='Selected Man Cave sports or wrestling board';
+  frame.title='Selected Man Cave sports, wrestling or GTA map board';
   frame.setAttribute('allowfullscreen','');
   frame.style.cssText='position:fixed;display:block;margin:0;padding:0;border:0;background:#05090f;z-index:2147483600;visibility:visible;opacity:1';
   frame.onload=function(){
@@ -95,7 +96,8 @@ function reconcile(){
 }
 function receive(value){
  var type=value&&value.type;
- var newMode=(type==='wrestling'||type==='upcoming'||type==='live')?type:
+ var newMode=(type==='gta-map'&&value.map==='leonida')?'gta-map':
+  (type==='wrestling'||type==='upcoming'||type==='live')?type:
   (type==='board'&&valid[value.board])?value.board:'rotation';
  if(desired===newMode)return;
  desired=newMode;
