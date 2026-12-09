@@ -82,6 +82,7 @@ for(let attempt=0;attempt<48;attempt++){
  await new Promise(resolve=>setTimeout(resolve,10000));
 }
 assert.ok(ready,'Updated receiver did not reach its existing Cloudflare address');
+const assignmentBase=Date.now();
 const {chromium}=await import('playwright');
 const browser=await chromium.launch({headless:true});
 try{
@@ -105,22 +106,22 @@ try{
  await page.goto(root+'/staging/tv3.html?rotate=ccw&legends=20261209');
  await page.waitForFunction(()=>window.__MOCK_THIRD__&&window.__MC_ONN_FIT_REPORT__?.mode==='ccw');
  async function command(value){await page.evaluate(value=>window.__MOCK_THIRD__(value),value);}
- await command({type:'broncos-legends',view:'static',legend:'john-elway',updatedAt:1});
+ await command({type:'broncos-legends',view:'static',legend:'karl-mecklenburg',updatedAt:assignmentBase+1});
  let poster=page.frameLocator('#mc-tv3-single-board').locator('.slide.visible .poster');
  await poster.waitFor();await poster.evaluate(image=>image.decode());
- assert.equal(await poster.evaluate(image=>getComputedStyle(image).objectFit),'contain');
+ assert.equal(await poster.evaluate(image=>getComputedStyle(image).objectFit),'fill');
  assert.ok(await poster.evaluate(image=>image.naturalWidth>0&&image.naturalHeight>0));
  const boxes=await page.evaluate(()=>[document.getElementById('stage'),document.getElementById('mc-tv3-single-board')].map(el=>el.getBoundingClientRect().toJSON()));
  for(const key of ['x','y','width','height'])assert.ok(Math.abs(boxes[0][key]-boxes[1][key])<2,'Original CCW frame geometry: '+key);
- await command({type:'broncos-legends',view:'static',legend:'von-miller',updatedAt:2});
+ await command({type:'broncos-legends',view:'static',legend:'von-miller',updatedAt:assignmentBase+2});
  await page.frameLocator('#mc-tv3-single-board').locator('#gallery[data-legend="von-miller"]').waitFor();
- await command({type:'broncos-legends',view:'custom',legends:['john-elway','von-miller'],seconds:10,updatedAt:3});
+ await command({type:'broncos-legends',view:'custom',legends:['john-elway','von-miller'],seconds:10,updatedAt:assignmentBase+3});
  await page.frameLocator('#mc-tv3-single-board').locator('#gallery[data-mode="custom"][data-count="2"]').waitFor();
- await command({type:'broncos-legends',view:'random',seconds:30,updatedAt:4});
+ await command({type:'broncos-legends',view:'random',seconds:30,updatedAt:assignmentBase+4});
  await page.frameLocator('#mc-tv3-single-board').locator('#gallery[data-mode="random"][data-count="50"]').waitFor();
  await command({type:'rotation'});
  await page.waitForFunction(()=>!document.getElementById('mc-tv3-single-board'));
  assert.equal(await page.locator('#mc-tv3-rotate-button,#mc-tv3-rotate-menu').count(),0);
  await context.close();
- console.log('PASS published TV3: original posters decode, complete-image fit, fixed CCW receiver geometry, individual changes, custom pool, all-50 random mode, return to rotation; no real Firebase commands');
+ console.log('PASS published TV3: wider Karl Mecklenburg poster decodes, edge-to-edge complete-image fit, fixed CCW receiver geometry, individual changes, custom pool, all-50 random mode, return to rotation; no real Firebase commands');
 }finally{await browser.close();}
