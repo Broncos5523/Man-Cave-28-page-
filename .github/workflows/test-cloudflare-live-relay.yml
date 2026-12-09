@@ -59,7 +59,7 @@ jobs:
           assert (root/"staging/tv3.html").is_file()
           tv3=(root/"staging/tv3-remote.js").read_text()
           assert "app.database().ref('screens/third').on('value'" in tv3
-          assert "frame.src=externalUrls[desired]||'/staging/boards/'" in tv3
+          assert "/staging/boards/" in tv3 and "?tv3=hold" in tv3
           assert "upcoming:'https://caveup.pages.dev/'" in tv3
           assert "live:'https://testcave.pages.dev/'" in tv3
           # Nested Fire TV Cloudflare player cannot resolve original
@@ -83,7 +83,10 @@ jobs:
           assert len(list((root/"cdn-inline").iterdir()))==316
           print("PASS 28/28 unchanged Gold Master board staging copies load controlled public feed shim",flush=True)
           PY
+      - name: Exercise generated TV3 receiver routing with mocked Firebase
+        run: TV3_RECEIVER_SOURCE=cloud-28/cloudflare-static-dist/staging/tv3-remote.js TV3_STAGED=1 node cloud-28/tests/tv3-broncos-legends.mjs
       - name: Node tests for strict allowlist, no token forwarding and static fallback
         run: node --test cloud-28/tests/worker-proxy.test.mjs
       - name: Cloudflare Wrangler dry-run only (never deploy)
         run: npx --yes wrangler@4 deploy --config cloud-28/wrangler-live-relay-test.jsonc --dry-run --outdir ./_migration-dry-run
+

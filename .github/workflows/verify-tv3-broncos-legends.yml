@@ -1,0 +1,40 @@
+name: Verify Broncos Legends on the third portrait receiver
+on:
+  push:
+    branches: [main, feature/broncos-legends-third-tv-20261209]
+    paths:
+      - cloud-28/tv3-remote.js
+      - cloud-28/build_cloudflare_visual_staging.py
+      - cloud-28/tests/tv3-broncos-legends.mjs
+      - .github/workflows/verify-tv3-broncos-legends.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - cloud-28/tv3-remote.js
+      - cloud-28/build_cloudflare_visual_staging.py
+      - cloud-28/tests/tv3-broncos-legends.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receiver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify receiver protocol and existing modes without network access
+        run: |
+          node --check cloud-28/tv3-remote.js
+          python3 -m py_compile cloud-28/build_cloudflare_visual_staging.py
+          node cloud-28/tests/tv3-broncos-legends.mjs
+      - name: Install browser tools for the published receiver
+        if: github.ref == 'refs/heads/main'
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Verify the existing Cloudflare URL and real posters with mocked Firebase
+        if: github.ref == 'refs/heads/main'
+        run: node cloud-28/tests/tv3-broncos-legends.mjs --published
