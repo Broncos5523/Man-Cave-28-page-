@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const source=fs.readFileSync(new URL('../tv3-remote.js',import.meta.url),'utf8');
+const source=fs.readFileSync(process.env.TV3_RECEIVER_SOURCE||new URL('../tv3-remote.js',import.meta.url),'utf8');
 let frame=null,receive,reloads=0;
 const stage={style:{width:'720px',height:'1280px',left:'600px',top:'-100px',transformOrigin:'center center',transform:'rotate(-90deg) scale(1.5)'}};
 const body={appendChild(node){frame=node;node.parentNode=body;},removeChild(node){assert.equal(node,frame);frame=null;node.parentNode=null;}};
@@ -61,7 +61,7 @@ for(const type of ['upcoming','live','wrestling']){
 receive({type:'gta-map',map:'leonida'});assert.ok(frame.src.includes('gta-vi-leonida-map.html?display=portrait'));
 const groups=[['page1_nfl','page2_nfl','page3_broncos','page4_broncos'],['page1_nba','page2_nba','page3_celtics','page4_celtics'],['page1_nhl','page2_nhl','page3_bruins','page4_bruins'],['page1_mlb','page2_mlb','page3_redsox','page4_redsox'],['page1_wnba','page2_wnba','page3_fever','page4_fever'],['page1_cfb','page2_cfb','page3_arizona_cfb','page4_arizona_cfb'],['page1_cbb','page2_cbb','page3_arizona_cbb','page4_arizona_cbb']];
 for(const id of groups.flat()){
- receive({type:'board',board:id});assert.equal(frame.src,'/production/board/'+id+'?tv3=hold');
+ receive({type:'board',board:id});assert.equal(frame.src,process.env.TV3_STAGED?'/staging/boards/'+id+'.html?tv3=hold':'/production/board/'+id+'?tv3=hold');
 }
 receive({type:'unknown'});assert.equal(frame,null);
 console.log('PASS TV3 source: random/static/custom, fresh and duplicate assignments, original rotation geometry, all 28 sports routes, existing external boards; mocked Firebase only');
