@@ -22,7 +22,7 @@ var groups=[
  ['page1_cbb','page2_cbb','page3_arizona_cbb','page4_arizona_cbb']
 ];
 for(var i=0;i<groups.length;i++)for(var j=0;j<groups[i].length;j++)valid[groups[i][j]]=true;
-var desired=null,held='',frame=null,missingLogged=false,hasFirstCommand=false,geometryReported='';
+var desired=null,held='',frame=null,missingLogged=false,hasFirstCommand=false,geometryReported='',legendsTarget='',heldSource='';
 // The approved wrestling player is already portrait 9:16 and has its own
 // rotation. Keep its inner rotation OFF; the existing Onn outer stage handles it.
 var externalUrls={
@@ -31,6 +31,27 @@ var externalUrls={
  upcoming:'https://caveup.pages.dev/',
  live:'https://testcave.pages.dev/'
 };
+// Reuse the approved poster player. The Onn outer stage supplies rotation.
+function legendsURL(value){
+ var mode=value.view==='static'||value.view==='custom'?value.view:'random';
+ var seconds=Number(value.seconds);
+ seconds=isFinite(seconds)&&seconds>0?Math.max(10,Math.min(300,seconds)):30;
+ var url='https://broncos5523.github.io/left-right-/broncos-legends-tv.html?mode='+mode+
+  '&seconds='+seconds+'&side=third&v=20261208-1';
+ if(mode==='static')url+='&legend='+encodeURIComponent(String(value.legend||''));
+ if(mode==='custom'){
+  var ids=Array.isArray(value.legends)?value.legends:[],picked=[],seen={};
+  for(var n=0;n<ids.length&&picked.length<50;n++){
+   var id=ids[n];
+   if(typeof id==='string'&&/^[a-z0-9-]+$/.test(id)&&!seen['$'+id]){
+    seen['$'+id]=true;picked.push(id);
+   }
+  }
+  url+='&legends='+encodeURIComponent(picked.join(','));
+ }
+ if(value.updatedAt!=null)url+='&assignment='+encodeURIComponent(String(value.updatedAt));
+ return url;
+}
 function report(event,detail){
  try{
   var xhr=new XMLHttpRequest();
@@ -49,9 +70,9 @@ function getStage(){
 function reconcile(){
  if(!desired||desired==='rotation'){
   if(frame&&frame.parentNode)frame.parentNode.removeChild(frame);
-  frame=null;held='';geometryReported='';return;
+  frame=null;held='';heldSource='';geometryReported='';return;
  }
- if(!externalUrls[desired]&&!valid[desired])return;
+ if(desired!=='broncos-legends'&&!externalUrls[desired]&&!valid[desired])return;
  var stage=getStage();
  if(!stage){
   if(!missingLogged){report('stage-not-ready',desired);missingLogged=true;}
@@ -61,7 +82,7 @@ function reconcile(){
  if(!frame){
   frame=document.createElement('iframe');
   frame.id='mc-tv3-single-board';
-  frame.title='Selected Man Cave sports, wrestling or GTA map board';
+  frame.title='Selected Man Cave sports, wrestling, GTA map or Broncos Legends board';
   frame.setAttribute('allowfullscreen','');
   frame.style.cssText='position:fixed;display:block;margin:0;padding:0;border:0;background:#05090f;z-index:2147483600;visibility:visible;opacity:1';
   frame.onload=function(){
@@ -88,19 +109,23 @@ function reconcile(){
   geometryReported=signature;
   report('top-layer-ready',Math.round(frame.getBoundingClientRect().width)+'x'+Math.round(frame.getBoundingClientRect().height));
  }
- if(held!==desired){
-  held=desired;
-  frame.src=externalUrls[desired]||'/production/board/'+encodeURIComponent(desired)+'?tv3=hold';
+ var target=desired==='broncos-legends'?legendsTarget:
+  (externalUrls[desired]||'/production/board/'+encodeURIComponent(desired)+'?tv3=hold');
+ if(held!==desired||heldSource!==target){
+  held=desired;heldSource=target;
+  frame.src=target;
   report('board-command-applied',desired);
  }
 }
 function receive(value){
  var type=value&&value.type;
- var newMode=(type==='gta-map'&&value.map==='leonida')?'gta-map':
+ var newMode=type==='broncos-legends'?'broncos-legends':
+  (type==='gta-map'&&value.map==='leonida')?'gta-map':
   (type==='wrestling'||type==='upcoming'||type==='live')?type:
   (type==='board'&&valid[value.board])?value.board:'rotation';
- if(desired===newMode)return;
- desired=newMode;
+ var nextTarget=newMode==='broncos-legends'?legendsURL(value):'';
+ if(desired===newMode&&legendsTarget===nextTarget)return;
+ desired=newMode;legendsTarget=nextTarget;
  report('command-received',newMode);
  reconcile();
 }

@@ -278,7 +278,7 @@ def main():
         if player_html.count("</body>")!=1:
             raise RuntimeError("Original player HTML footer changed")
         tv3_html=player_html.replace("</body>",
-            '<script defer src="/staging/tv3-remote.js?v=leonida-map-20261129"></script></body>')
+            '<script defer src="/staging/tv3-remote.js?v=broncos-legends-20261209"></script></body>')
         # The owner's fixed ?rotate=ccw receiver URL already orients the TV.
         # Do not overlay an on-screen Rotate tab/menu over approved content.
         # Preserve query-controlled cw/ccw/off and the Firebase receiver.
@@ -348,3 +348,4 @@ def main():
         server.server_close()
 
 if __name__=="__main__":main()
+
