@@ -1,0 +1,444 @@
+<!DOCTYPE html><html data-mc-board="page1_nfl"><head><script src="/production/spotlight-state.js"></script><script src="/staging/board-standalone-host.js?v=standalone-r1"></script><script src="/staging/espn-fetch-shim.js?v=preproxied-r3"></script><base href="/boards/page1_nfl.html"><script>window.__MC_PRODUCTION_BOARD="page1_nfl";</script><script src="/staging/board-runtime-ancestor.js"></script><style>html,body,*{cursor:none!important}</style><script src="/runtime_nfl_p1_v7j.js?board=page1_nfl"></script><link rel="stylesheet" href="https://man-cave-28-page.broncos5523.workers.dev/runtime.css">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+<style>
+*{box-sizing:border-box;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:#02070d;font-family:Arial,Helvetica,sans-serif;color:#fff}
+body{display:flex;justify-content:center;align-items:flex-start}
+.board{
+ width:min(94vw,700px);aspect-ratio:9/16;position:relative;overflow:hidden;
+ border:1px solid #21445f;background:#05121d;display:flex;flex-direction:column;
+ box-shadow:0 16px 55px rgba(0,0,0,.45)
+}
+.board::before{
+ content:"";position:absolute;inset:0;background-image:url('/cdn-inline/a1ea13579912b8c796a47fd9d95393429db8c892d6f953c158485ccabd215b98.png');
+ background-size:cover;background-position:center center;background-repeat:no-repeat;
+ opacity:.40;z-index:0;pointer-events:none
+}
+.board::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(3,14,24,.72),rgba(3,12,21,.58) 45%,rgba(2,9,16,.54));
+ z-index:0;pointer-events:none
+}
+.board>*{position:relative;z-index:1}
+.header{
+ height:7.8%;padding:1.8% 3.2%;display:flex;align-items:center;justify-content:space-between;
+ background:linear-gradient(180deg,rgba(8,36,57,.94),rgba(4,19,32,.86));
+ border-bottom:1px solid #315978
+}
+.title{font-size:clamp(15px,2.8vw,27px);font-weight:900;letter-spacing:.05em}
+.subtitle{font-size:clamp(8px,1.3vw,12px);color:#b8ccdc;letter-spacing:.09em;margin-top:3px}
+.shieldBox{width:48px;height:58px;display:flex;align-items:center;justify-content:center}
+.shieldBox img{max-width:100%;max-height:100%;object-fit:contain}
+.sectionTitle{
+ font-size:clamp(10px,1.65vw,15px);font-weight:900;letter-spacing:.08em;
+ margin:.58% 2.5% .35%;
+ text-shadow:0 1px 3px #000
+}
+
+.divisions{
+ height:41.2%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);
+ gap:.72%;padding:0 2.4%
+}
+.divisionCard{
+ min-height:0;overflow:hidden;border-radius:9px;border:1px solid rgba(65,118,153,.82);
+ background:linear-gradient(180deg,rgba(13,37,57,.94),rgba(5,20,32,.88));
+ display:grid;grid-template-rows:19% repeat(4,20.25%);
+ box-shadow:inset 0 0 16px rgba(29,86,123,.12)
+}
+.divisionHead{
+ display:flex;align-items:center;padding:0 3.4%;font-weight:900;
+ font-size:clamp(7.5px,1.15vw,10.5px);letter-spacing:.09em;
+ background:linear-gradient(90deg,rgba(22,62,92,.95),rgba(18,49,74,.75))
+}
+.teamrow{
+ min-height:0;display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:6px;
+ padding:0 7px;border-top:1px solid rgba(255,255,255,.055);
+ font-size:clamp(6.8px,1.0vw,9.2px);line-height:1
+}
+.teamLogo{width:34px;height:23px;display:flex;align-items:center;justify-content:center}
+.teamLogo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.teamName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record{font-size:clamp(6.8px,1.0vw,9.2px)}
+.favorite{
+ background:linear-gradient(90deg,rgba(251,79,20,.34),rgba(0,34,68,.20));
+ box-shadow:inset 3px 0 0 #fb4f14
+}
+
+.bracketSection{height:29.3%;padding:0 2.4%}
+.playoffGrid{
+ height:93%;display:grid;grid-template-columns:1fr 62px 1fr;gap:1.3%;
+ align-items:stretch
+}
+.confPanel{
+ border-radius:10px;border:1px solid rgba(65,118,153,.85);
+ background:linear-gradient(180deg,rgba(10,31,48,.94),rgba(4,17,28,.90));
+ padding:2.1%;overflow:hidden
+}
+.confLabel{font-size:clamp(9px,1.45vw,13px);font-weight:900;letter-spacing:.11em;margin-bottom:1.3%}
+.seedBox{
+ min-height:27px;display:grid;grid-template-columns:15px 31px 1fr auto auto;
+ align-items:center;gap:5px;padding:0 5px;
+ border:1px solid rgba(61,106,135,.78);border-radius:6px;
+ background:rgba(8,25,39,.84);font-size:clamp(5.8px,.95vw,8.5px)
+}
+.seedLogo{width:28px;height:20px;display:flex;align-items:center;justify-content:center}
+.seedLogo img{max-width:100%;max-height:100%;object-fit:contain}
+.seedNum{color:#58ceff;font-weight:900}
+.seedName{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seedRecord{color:#dce9f2}
+.bye{color:#ffd05a;font-weight:900;margin-left:2px}
+.roundLabel{font-size:clamp(5px,.78vw,7px);color:#96adbf;letter-spacing:.10em;margin:2% 0 1.1%}
+.matchup{margin-bottom:2.1%;display:grid;gap:2px}
+.matchup .seedBox:first-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}
+.matchup .seedBox:last-child{border-top-left-radius:2px;border-top-right-radius:2px}
+.centerTrophy{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ gap:7%;color:#e2ebf2
+}
+.centerTrophy .road{font-size:clamp(6.5px,1.0vw,9px);font-weight:900;letter-spacing:.09em}
+.centerTrophy img{width:46px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7))}
+.centerTrophy .vs{font-size:clamp(5.5px,.8vw,7.5px);color:#94a9ba;line-height:1.35}
+
+.hunt{height:12.0%;padding:0 2.4%}
+.huntGrid{height:76%;display:grid;grid-template-columns:1fr 1fr;gap:2%}
+.huntSide{display:flex;flex-direction:column}
+.huntLabel{font-size:clamp(7.5px,1.12vw,10px);font-weight:900;letter-spacing:.1em;margin-bottom:2%}
+.huntCards{display:grid;grid-template-columns:1fr 1fr;gap:3%;flex:1}
+.huntCard{
+ border-radius:9px;border:1px solid rgba(255,255,255,.20);
+ display:grid;grid-template-columns:44px 1fr;align-items:center;gap:7px;padding:5%;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 5px 16px rgba(0,0,0,.16)
+}
+.huntLogo{width:41px;height:31px;display:flex;align-items:center;justify-content:center}
+.huntLogo img{max-width:100%;max-height:100%;object-fit:contain}
+.huntName{font-size:clamp(6.7px,1.0vw,9px);font-weight:900}
+.huntRec{font-size:clamp(8.5px,1.35vw,12px);font-weight:900;margin-top:3px}
+.den{background:linear-gradient(135deg,#fb4f14 0%,#7b311f 50%,#002244 100%)}
+.pit{background:linear-gradient(135deg,#ffb612 0%,#8e6c0d 48%,#101820 100%)}
+.lar{background:linear-gradient(135deg,#003594 0%,#315d8e 42%,#ffa300 100%)}
+.phi{background:linear-gradient(135deg,#004c54 0%,#2a7378 45%,#a5acaf 100%)}
+
+.ticker{
+ margin-top:auto;height:5.0%;display:flex;align-items:center;gap:2%;padding:0 2.5%;
+ background:rgba(3,14,24,.88);border-top:1px solid #21465f;
+ font-size:clamp(6.7px,.98vw,9px);white-space:nowrap;overflow:hidden
+}
+.pill{background:#153952;border:1px solid #2b607e;border-radius:999px;padding:1% 2%;font-weight:900}
+
+
+/* V16 • NBA-V10-style venue glass + NFL playoff tree. Locked 9:16 / zero scroll. */
+html,body{width:100%;height:100%;overflow:hidden!important;margin:0!important}
+body{display:flex!important;align-items:center!important;justify-content:center!important;background:#02070d!important}
+.board{width:min(100vw,56.25vh)!important;height:min(177.777777vw,100vh)!important;max-width:none!important;aspect-ratio:9/16!important;overflow:hidden!important}
+.board::before{opacity:.56!important;filter:saturate(.92) contrast(1.02)}
+.board::after{background:linear-gradient(180deg,rgba(3,14,24,.26),rgba(3,12,21,.16) 46%,rgba(2,9,16,.25))!important}
+.header{background:linear-gradient(180deg,rgba(8,36,57,.48),rgba(4,19,32,.28))!important;border-bottom-color:rgba(63,126,166,.52)!important;backdrop-filter:blur(1px)}
+.divisionCard{background:linear-gradient(180deg,rgba(13,37,57,.34),rgba(5,20,32,.23))!important;border-color:rgba(69,132,172,.54)!important;box-shadow:inset 0 0 14px rgba(0,10,18,.16),0 3px 12px rgba(0,0,0,.18)!important;backdrop-filter:blur(.7px)}
+.divisionHead{background:linear-gradient(90deg,rgba(22,62,92,.54),rgba(18,49,74,.34))!important;text-shadow:0 1px 3px #000}
+.teamrow{background:rgba(0,8,14,.06)!important;border-top-color:rgba(150,190,214,.14)!important;text-shadow:0 1px 2px #000}
+.favorite{background:linear-gradient(90deg,rgba(251,79,20,.34),rgba(0,34,68,.10))!important}
+.bracketSection{position:relative!important;height:29.3%!important;padding:0 2.4%!important;overflow:hidden!important}
+.nflTreeStage{position:relative;width:100%;height:93%;overflow:hidden;background:linear-gradient(180deg,rgba(3,14,23,.08),rgba(2,9,15,.16));border-top:1px solid rgba(61,119,153,.24)}
+.treeConfLabel{position:absolute;top:.7%;z-index:5;font-size:clamp(7px,1.1vw,10px);font-weight:900;letter-spacing:.13em;color:#7dccf5;text-shadow:0 1px 3px #000}.treeConfLabel.left{left:.7%}.treeConfLabel.right{right:.7%}.treeSubLabel{position:absolute;top:.7%;left:50%;transform:translateX(-50%);z-index:5;font-size:clamp(4.8px,.72vw,6.5px);font-weight:900;letter-spacing:.11em;color:#a9bdca;white-space:nowrap;text-shadow:0 1px 3px #000}
+.treeGame{position:absolute;border:1px solid rgba(80,145,184,.62);border-radius:6px;background:linear-gradient(180deg,rgba(10,37,54,.43),rgba(3,19,30,.27));box-shadow:0 2px 7px rgba(0,0,0,.38);overflow:visible;z-index:3;backdrop-filter:blur(.6px)}
+.treeGame.superbowl{border-color:rgba(226,184,84,.86);box-shadow:0 0 11px rgba(219,177,75,.20)}
+.treeBadge{position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-size:clamp(4.4px,.64vw,6px);font-weight:900;letter-spacing:.08em;color:#b9d4e4;white-space:nowrap;text-shadow:0 1px 3px #000}.superbowl .treeBadge{color:#f0d07a}
+.treeRow{height:50%;display:grid;grid-template-columns:14px 27px minmax(0,1fr) auto;align-items:center;gap:3px;padding:0 4px;border-top:1px solid rgba(151,191,214,.16);font-size:clamp(5.2px,.78vw,7.2px);background:rgba(0,7,12,.04);text-shadow:0 1px 2px #000}.treeRow:first-of-type{border-top:0}.treeSeed{color:#71c9f5;font-weight:900;text-align:center}.treeLogo{width:25px;height:18px;display:flex;align-items:center;justify-content:center}.treeLogo img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 1px 2px #000c)}.treeName{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.treeRec{font-weight:900;color:#eef6fb}.treeRow.placeholder{grid-template-columns:14px 1fr!important;color:#91a8b8}.treeRow.placeholder .treeLogo{display:none}.treeRow.placeholder .treeName{text-align:center;font-size:.92em;letter-spacing:.04em}.superbowl .treeRow.placeholder{color:#e8c86c}
+.treeLines{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.39}.treeLines path{fill:none;stroke:#6f9fba;stroke-width:1.4}.treeLines .afcLines path{stroke:#6bbce8}.treeLines .nfcLines path{stroke:#9bb4c4}
+.treeTrophy{position:absolute;left:46.6%;top:64%;width:6.8%;height:31%;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;pointer-events:none}.treeTrophy img{max-width:52%;max-height:70%;object-fit:contain;filter:drop-shadow(0 2px 5px #000b)}.treeTrophy b{font-size:clamp(4.4px,.62vw,5.8px);line-height:1.12;letter-spacing:.06em;color:#e9cf77;text-shadow:0 1px 3px #000}
+.huntCard{background:linear-gradient(180deg,rgba(8,29,44,.30),rgba(4,18,29,.20))!important;border-color:rgba(96,151,184,.45)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.025),0 4px 13px rgba(0,0,0,.20)!important;backdrop-filter:blur(.6px)}
+.huntCard.den{box-shadow:inset 3px 0 0 rgba(251,79,20,.78),0 4px 13px rgba(0,0,0,.20)!important}.huntCard.pit{box-shadow:inset 3px 0 0 rgba(255,182,18,.72),0 4px 13px rgba(0,0,0,.20)!important}.huntCard.lar{box-shadow:inset 3px 0 0 rgba(0,83,164,.74),0 4px 13px rgba(0,0,0,.20)!important}.huntCard.phi{box-shadow:inset 3px 0 0 rgba(0,76,84,.74),0 4px 13px rgba(0,0,0,.20)!important}
+.ticker{background:rgba(3,14,24,.38)!important;border-top-color:rgba(55,118,157,.46)!important;backdrop-filter:blur(.7px)}
+.pill{background:rgba(21,57,82,.46)!important;border-color:rgba(74,139,179,.46)!important}
+.sectionTitle,.title,.subtitle,.huntLabel,.huntName,.huntRec{text-shadow:0 1px 3px #000}
+</style>
+</head>
+<body>
+<div class="board">
+<div class="header">
+<div>
+<div class="title">MAN CAVE SPORTS SNAPSHOT</div>
+<div class="subtitle">NFL • STANDINGS &amp; PLAYOFF WATCH</div>
+</div>
+<div class="shieldBox"><img src="/cdn-inline/68b6ba2aaa8038f324ef29dbedb020f9faeb4350614f7028fcffcd58a46c4aff.png"></div>
+</div>
+<div class="sectionTitle">DIVISION STANDINGS</div>
+<div class="divisions"><div class="divisionCard"><div class="divisionHead">AFC EAST</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/18470cafaf7df310a14245418f6294bbdd9bcb4363fd40322a801000f532632c.png"></div><span class="teamName">Bills</span><b class="record">3-1</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/363fc42db41a18f7516695fc6756d398d6727239845f59aa9637acf136e6661e.png"></div><span class="teamName">Patriots</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/5511072aa24c5bc4a7c989cdb9e1da4cd64f0e888dcdb51aa201ff9b4053d474.png"></div><span class="teamName">Jets</span><b class="record">1-3</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/2193522ebc15b8302c9274a8e3d8fd5c4c73c5acebd2c3d855a920151a078c1b.png"></div><span class="teamName">Dolphins</span><b class="record">0-4</b></div></div><div class="divisionCard"><div class="divisionHead">NFC EAST</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/accdefab797b892be36e0ea2689aaa061e04fe04f12a240d0a5c2e0b2436cbf5.png"></div><span class="teamName">Giants</span><b class="record">3-1</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/ff5ce0a8090c0051a22430b1b93a2829eab512d62668ef34f2def0b39de44fab.png"></div><span class="teamName">Eagles</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/8ea4e4d5838626deb14950d3eb305dcc9d71a3f536f99165386976255173e008.png"></div><span class="teamName">Cowboys</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/88468433742c32773b98ae6f372ca8452e61f9d2759d608260cfacf37d6532bb.png"></div><span class="teamName">Commanders</span><b class="record">1-3</b></div></div><div class="divisionCard"><div class="divisionHead">AFC NORTH</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/2a4777502ca36280216c1f0bb58b488be23c29fb2f9e4de1f3e06e83f0a15af5.png"></div><span class="teamName">Browns</span><b class="record">3-1</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/7944fa34c8971bb4a46e7ec0f0b8489c0184097518f9223de6895eea411eb0d6.png"></div><span class="teamName">Ravens</span><b class="record">3-1</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/96973376bc9cfb60c753c0f2df09dd5b0e0ecfa7e41302dbd756d71cf999842c.png"></div><span class="teamName">Steelers</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/44d50486b00e72d22dc724a61eb4b665eb8a0a1537165764dd7a44b310908222.png"></div><span class="teamName">Bengals</span><b class="record">2-2</b></div></div><div class="divisionCard"><div class="divisionHead">NFC NORTH</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/6c379ca394e0f436255655f5f25405c0fa26efbc07b6d0eac936706a33de6cfa.png"></div><span class="teamName">Vikings</span><b class="record">4-0</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/08cf726a6603019a8397efe4a1217b77c87b217de11158375830257f15a5d5d0.png"></div><span class="teamName">Bears</span><b class="record">3-1</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/bbc8c0388f8b962bc710d21c009565c6e95a67f099801688b1042bbfffe1a543.png"></div><span class="teamName">Lions</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/02ad8c127b409d0aab2f833595ee925eb9ec508fda6f9b6ae35f5142bab232fe.png"></div><span class="teamName">Packers</span><b class="record">2-2</b></div></div><div class="divisionCard"><div class="divisionHead">AFC SOUTH</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/1604ec65a7d7042f742ca0d1a699076145becb38156e2ac063536ad9bd72c73b.png"></div><span class="teamName">Jaguars</span><b class="record">3-1</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/7fb0e49efed8fc79cac6d53a0ce85c2b85dc66010fcad4c1c0272953c9979fa8.png"></div><span class="teamName">Colts</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/0f56005ccd78f194c6851531e7a98afc2d8f6c0ace74427fa2bc32f66f8b6c70.png"></div><span class="teamName">Titans</span><b class="record">0-4</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/34dfe659aa9ff88d5b327a4ec79633569ea57f559c67870be43dae8dea636026.png"></div><span class="teamName">Texans</span><b class="record">0-4</b></div></div><div class="divisionCard"><div class="divisionHead">NFC SOUTH</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/80c4aa117107c43c9716e4b5fa1357e47fe9bec62eb29dbadb3f9ac8df871fe1.png"></div><span class="teamName">Panthers</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/a558f73371cf907ba9f42916cd5ae3c5dbabd9a88d806cfe2c8ec89216bf15fb.png"></div><span class="teamName">Falcons</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/5f7326112793a5b691e39385208fb972f692a9d26ceca84c71c49d847ce6f576.png"></div><span class="teamName">Saints</span><b class="record">1-3</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/7e81a17e015fd5e0283e739577c579dfa868ee9b8ad7529beb126ac680d19559.png"></div><span class="teamName">Buccaneers</span><b class="record">0-4</b></div></div><div class="divisionCard"><div class="divisionHead">AFC WEST</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/98a29f96947476ae246258c4d956ee83f9b594bdf3a55ef6942ec33a028c4c17.png"></div><span class="teamName">Chiefs</span><b class="record">4-0</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/76c9f285f0ba2c653ff244fb0cf228decab28d3b7b94452577f859e52a3070e8.png"></div><span class="teamName">Raiders</span><b class="record">3-1</b></div><div class="teamrow favorite"><div class="teamLogo"><img src="/cdn-inline/fd283e80696ee5239f368607ee81dbb2e581f3da5235f781d0e885f11e3bbefb.png"></div><span class="teamName">Broncos</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/2119fae3d0f250b417288bc278c11b4335b1e511dca1e3509445633e75b75faa.png"></div><span class="teamName">Chargers</span><b class="record">0-4</b></div></div><div class="divisionCard"><div class="divisionHead">NFC WEST</div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/f3c7ad46e55ce7cfdabe8ea338976adde79169fe60bbc7eb46a6a431dc2c0efd.png"></div><span class="teamName">49ers</span><b class="record">4-0</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/f9018c03ad7ebbf17c508217803fe6d86fbc5a908e445030e5d8d6b13b819716.png"></div><span class="teamName">Seahawks</span><b class="record">3-1</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/43772ab3979d81191850d1bf21dd29e12169394d6be37a08fac45cd60cb44d19.png"></div><span class="teamName">Rams</span><b class="record">2-2</b></div><div class="teamrow"><div class="teamLogo"><img src="/cdn-inline/6749725417fc355d09da4052576d7a3b3ae8cca33081d68c1c5b707ee8156f04.png"></div><span class="teamName">Cardinals</span><b class="record">1-3</b></div></div></div>
+<div class="sectionTitle">IF THE PLAYOFFS STARTED TODAY • BRACKET</div>
+<div class="bracketSection"><div class="nflTreeStage">
+<div class="treeConfLabel left">AFC</div><div class="treeConfLabel right">NFC</div>
+<div class="treeSubLabel">CURRENT PLAYOFF SEEDING</div>
+<svg aria-hidden="true" class="treeLines" preserveAspectRatio="none" viewBox="0 0 1000 420">
+<g class="afcLines"><path d="M165 55 H185 V115 H185"></path><path d="M165 210 H180 V115 H185"></path><path d="M165 365 H185 V285 H185"></path><path d="M345 115 H395 V205 H338"></path><path d="M345 285 H395 V205 H338"></path><path d="M453 205 H465"></path></g>
+<g class="nfcLines"><path d="M835 55 H815 V115 H815"></path><path d="M835 210 H820 V115 H815"></path><path d="M835 365 H815 V285 H815"></path><path d="M655 115 H605 V205 H662"></path><path d="M655 285 H605 V205 H662"></path><path d="M547 205 H535"></path></g>
+</svg>
+<div class="treeGame wc afc" style="left:.4%;top:4%;width:16.5%;height:18%;"><div class="treeBadge">WILD CARD</div><div class="treeRow"><span class="treeSeed">2</span><span class="treeLogo"><img src="/cdn-inline/18470cafaf7df310a14245418f6294bbdd9bcb4363fd40322a801000f532632c.png"></span><span class="treeName">Bills</span><span class="treeRec">3-1</span></div><div class="treeRow"><span class="treeSeed">7</span><span class="treeLogo"><img src="/cdn-inline/363fc42db41a18f7516695fc6756d398d6727239845f59aa9637acf136e6661e.png"></span><span class="treeName">Patriots</span><span class="treeRec">2-2</span></div></div><div class="treeGame wc afc" style="left:.4%;top:41%;width:16.5%;height:18%;"><div class="treeRow"><span class="treeSeed">3</span><span class="treeLogo"><img src="/cdn-inline/2a4777502ca36280216c1f0bb58b488be23c29fb2f9e4de1f3e06e83f0a15af5.png"></span><span class="treeName">Browns</span><span class="treeRec">3-1</span></div><div class="treeRow"><span class="treeSeed">6</span><span class="treeLogo"><img src="/cdn-inline/7944fa34c8971bb4a46e7ec0f0b8489c0184097518f9223de6895eea411eb0d6.png"></span><span class="treeName">Ravens</span><span class="treeRec">3-1</span></div></div><div class="treeGame wc afc" style="left:.4%;top:78%;width:16.5%;height:18%;"><div class="treeRow"><span class="treeSeed">4</span><span class="treeLogo"><img src="/cdn-inline/1604ec65a7d7042f742ca0d1a699076145becb38156e2ac063536ad9bd72c73b.png"></span><span class="treeName">Jaguars</span><span class="treeRec">3-1</span></div><div class="treeRow"><span class="treeSeed">5</span><span class="treeLogo"><img src="/cdn-inline/76c9f285f0ba2c653ff244fb0cf228decab28d3b7b94452577f859e52a3070e8.png"></span><span class="treeName">Raiders</span><span class="treeRec">3-1</span></div></div><div class="treeGame divr afc" style="left:18.5%;top:22%;width:16%;height:18%;"><div class="treeBadge">DIVISIONAL</div><div class="treeRow"><span class="treeSeed">1</span><span class="treeLogo"><img src="/cdn-inline/98a29f96947476ae246258c4d956ee83f9b594bdf3a55ef6942ec33a028c4c17.png"></span><span class="treeName">Chiefs</span><span class="treeRec">4-0</span></div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">LOWEST WC</span><span class="treeRec"></span></div></div><div class="treeGame divr afc" style="left:18.5%;top:63%;width:16%;height:18%;"><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">WC WINNER</span><span class="treeRec"></span></div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">WC WINNER</span><span class="treeRec"></span></div></div><div class="treeGame confchamp afc" style="left:33.8%;top:42%;width:11.5%;height:18%;"><div class="treeBadge">AFC CHAMP</div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">TBD</span><span class="treeRec"></span></div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">TBD</span><span class="treeRec"></span></div></div><div class="treeGame superbowl" style="left:44.25%;top:41%;width:11.5%;height:20%;"><div class="treeBadge">SUPER BOWL</div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">AFC</span><span class="treeRec"></span></div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">NFC</span><span class="treeRec"></span></div></div><div class="treeGame confchamp nfc" style="left:54.7%;top:42%;width:11.5%;height:18%;"><div class="treeBadge">NFC CHAMP</div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">TBD</span><span class="treeRec"></span></div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">TBD</span><span class="treeRec"></span></div></div><div class="treeGame divr nfc" style="left:65.5%;top:22%;width:16%;height:18%;"><div class="treeBadge">DIVISIONAL</div><div class="treeRow"><span class="treeSeed">1</span><span class="treeLogo"><img src="/cdn-inline/f3c7ad46e55ce7cfdabe8ea338976adde79169fe60bbc7eb46a6a431dc2c0efd.png"></span><span class="treeName">49ers</span><span class="treeRec">4-0</span></div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">LOWEST WC</span><span class="treeRec"></span></div></div><div class="treeGame divr nfc" style="left:65.5%;top:63%;width:16%;height:18%;"><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">WC WINNER</span><span class="treeRec"></span></div><div class="treeRow placeholder"><span class="treeSeed">—</span><span class="treeLogo"></span><span class="treeName">WC WINNER</span><span class="treeRec"></span></div></div><div class="treeGame wc nfc" style="left:83.1%;top:4%;width:16.5%;height:18%;"><div class="treeBadge">WILD CARD</div><div class="treeRow"><span class="treeSeed">2</span><span class="treeLogo"><img src="/cdn-inline/6c379ca394e0f436255655f5f25405c0fa26efbc07b6d0eac936706a33de6cfa.png"></span><span class="treeName">Vikings</span><span class="treeRec">4-0</span></div><div class="treeRow"><span class="treeSeed">7</span><span class="treeLogo"><img src="/cdn-inline/8ea4e4d5838626deb14950d3eb305dcc9d71a3f536f99165386976255173e008.png"></span><span class="treeName">Cowboys</span><span class="treeRec">2-2</span></div></div><div class="treeGame wc nfc" style="left:83.1%;top:41%;width:16.5%;height:18%;"><div class="treeRow"><span class="treeSeed">3</span><span class="treeLogo"><img src="/cdn-inline/accdefab797b892be36e0ea2689aaa061e04fe04f12a240d0a5c2e0b2436cbf5.png"></span><span class="treeName">Giants</span><span class="treeRec">3-1</span></div><div class="treeRow"><span class="treeSeed">6</span><span class="treeLogo"><img src="/cdn-inline/08cf726a6603019a8397efe4a1217b77c87b217de11158375830257f15a5d5d0.png"></span><span class="treeName">Bears</span><span class="treeRec">3-1</span></div></div><div class="treeGame wc nfc" style="left:83.1%;top:78%;width:16.5%;height:18%;"><div class="treeRow"><span class="treeSeed">4</span><span class="treeLogo"><img src="/cdn-inline/80c4aa117107c43c9716e4b5fa1357e47fe9bec62eb29dbadb3f9ac8df871fe1.png"></span><span class="treeName">Panthers</span><span class="treeRec">2-2</span></div><div class="treeRow"><span class="treeSeed">5</span><span class="treeLogo"><img src="/cdn-inline/f9018c03ad7ebbf17c508217803fe6d86fbc5a908e445030e5d8d6b13b819716.png"></span><span class="treeName">Seahawks</span><span class="treeRec">3-1</span></div></div>
+<div class="treeTrophy"><img src="/cdn-inline/af1eea08913e54c776c6e37427ccd17f84301115cc51e44210c5173ff9a046cf.png"><b>ROAD TO<br>SUPER BOWL</b></div>
+</div></div>
+<div class="sectionTitle">IN THE HUNT • NEXT 2 OUT</div>
+<div class="hunt">
+<div class="huntGrid">
+<div class="huntSide">
+<div class="huntLabel">AFC</div>
+<div class="huntCards">
+<div class="huntCard den"><div class="huntLogo"><img src="/cdn-inline/fd283e80696ee5239f368607ee81dbb2e581f3da5235f781d0e885f11e3bbefb.png"></div><div><div class="huntName">BRONCOS</div><div class="huntRec">2-2</div></div></div>
+<div class="huntCard pit"><div class="huntLogo"><img src="/cdn-inline/96973376bc9cfb60c753c0f2df09dd5b0e0ecfa7e41302dbd756d71cf999842c.png"></div><div><div class="huntName">STEELERS</div><div class="huntRec">2-2</div></div></div>
+</div>
+</div>
+<div class="huntSide">
+<div class="huntLabel">NFC</div>
+<div class="huntCards">
+<div class="huntCard lar"><div class="huntLogo"><img src="/cdn-inline/43772ab3979d81191850d1bf21dd29e12169394d6be37a08fac45cd60cb44d19.png"></div><div><div class="huntName">RAMS</div><div class="huntRec">2-2</div></div></div>
+<div class="huntCard phi"><div class="huntLogo"><img src="/cdn-inline/ff5ce0a8090c0051a22430b1b93a2829eab512d62668ef34f2def0b39de44fab.png"></div><div><div class="huntName">EAGLES</div><div class="huntRec">2-2</div></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="ticker"><div class="tickerViewport"><div class="tickerTrack"><div class="tickerSet"><div class="tickerGame"><img alt="TB" class="tickerLogo" src="/cdn-inline/7e81a17e015fd5e0283e739577c579dfa868ee9b8ad7529beb126ac680d19559.png"><span class="tickerAt">AT</span><img alt="DAL" class="tickerLogo" src="/cdn-inline/8ea4e4d5838626deb14950d3eb305dcc9d71a3f536f99165386976255173e008.png"><span class="tickerTime">THU 8:15 PM ET</span></div><div class="tickerGame"><img alt="PHI" class="tickerLogo" src="/cdn-inline/ff5ce0a8090c0051a22430b1b93a2829eab512d62668ef34f2def0b39de44fab.png"><span class="tickerAt">AT</span><img alt="JAX" class="tickerLogo" src="/cdn-inline/1604ec65a7d7042f742ca0d1a699076145becb38156e2ac063536ad9bd72c73b.png"><span class="tickerTime">SUN 9:30 AM ET</span></div><div class="tickerGame"><img alt="CLE" class="tickerLogo" src="/cdn-inline/2a4777502ca36280216c1f0bb58b488be23c29fb2f9e4de1f3e06e83f0a15af5.png"><span class="tickerAt">AT</span><img alt="NYJ" class="tickerLogo" src="/cdn-inline/5511072aa24c5bc4a7c989cdb9e1da4cd64f0e888dcdb51aa201ff9b4053d474.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="CHI" class="tickerLogo" src="/cdn-inline/08cf726a6603019a8397efe4a1217b77c87b217de11158375830257f15a5d5d0.png"><span class="tickerAt">AT</span><img alt="GB" class="tickerLogo" src="/cdn-inline/02ad8c127b409d0aab2f833595ee925eb9ec508fda6f9b6ae35f5142bab232fe.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="CIN" class="tickerLogo" src="/cdn-inline/44d50486b00e72d22dc724a61eb4b665eb8a0a1537165764dd7a44b310908222.png"><span class="tickerAt">AT</span><img alt="MIA" class="tickerLogo" src="/cdn-inline/2193522ebc15b8302c9274a8e3d8fd5c4c73c5acebd2c3d855a920151a078c1b.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="LV" class="tickerLogo" src="/cdn-inline/76c9f285f0ba2c653ff244fb0cf228decab28d3b7b94452577f859e52a3070e8.png"><span class="tickerAt">AT</span><img alt="NE" class="tickerLogo" src="/cdn-inline/363fc42db41a18f7516695fc6756d398d6727239845f59aa9637acf136e6661e.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="MIN" class="tickerLogo" src="/cdn-inline/6c379ca394e0f436255655f5f25405c0fa26efbc07b6d0eac936706a33de6cfa.png"><span class="tickerAt">AT</span><img alt="NO" class="tickerLogo" src="/cdn-inline/5f7326112793a5b691e39385208fb972f692a9d26ceca84c71c49d847ce6f576.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="HOU" class="tickerLogo" src="/cdn-inline/34dfe659aa9ff88d5b327a4ec79633569ea57f559c67870be43dae8dea636026.png"><span class="tickerAt">AT</span><img alt="TEN" class="tickerLogo" src="/cdn-inline/0f56005ccd78f194c6851531e7a98afc2d8f6c0ace74427fa2bc32f66f8b6c70.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="NYG" class="tickerLogo" src="/cdn-inline/accdefab797b892be36e0ea2689aaa061e04fe04f12a240d0a5c2e0b2436cbf5.png"><span class="tickerAt">AT</span><img alt="WSH" class="tickerLogo" src="/cdn-inline/88468433742c32773b98ae6f372ca8452e61f9d2759d608260cfacf37d6532bb.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="IND" class="tickerLogo" src="/cdn-inline/7fb0e49efed8fc79cac6d53a0ce85c2b85dc66010fcad4c1c0272953c9979fa8.png"><span class="tickerAt">AT</span><img alt="PIT" class="tickerLogo" src="/cdn-inline/96973376bc9cfb60c753c0f2df09dd5b0e0ecfa7e41302dbd756d71cf999842c.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="DEN" class="tickerLogo" src="/cdn-inline/fd283e80696ee5239f368607ee81dbb2e581f3da5235f781d0e885f11e3bbefb.png"><span class="tickerAt">AT</span><img alt="LAC" class="tickerLogo" src="/cdn-inline/2119fae3d0f250b417288bc278c11b4335b1e511dca1e3509445633e75b75faa.png"><span class="tickerTime">SUN 4:05 PM ET</span></div><div class="tickerGame"><img alt="DET" class="tickerLogo" src="/cdn-inline/bbc8c0388f8b962bc710d21c009565c6e95a67f099801688b1042bbfffe1a543.png"><span class="tickerAt">AT</span><img alt="ARI" class="tickerLogo" src="/cdn-inline/6749725417fc355d09da4052576d7a3b3ae8cca33081d68c1c5b707ee8156f04.png"><span class="tickerTime">SUN 4:25 PM ET</span></div><div class="tickerGame"><img alt="SF" class="tickerLogo" src="/cdn-inline/f3c7ad46e55ce7cfdabe8ea338976adde79169fe60bbc7eb46a6a431dc2c0efd.png"><span class="tickerAt">AT</span><img alt="SEA" class="tickerLogo" src="/cdn-inline/f9018c03ad7ebbf17c508217803fe6d86fbc5a908e445030e5d8d6b13b819716.png"><span class="tickerTime">SUN 4:25 PM ET</span></div><div class="tickerGame"><img alt="BAL" class="tickerLogo" src="/cdn-inline/7944fa34c8971bb4a46e7ec0f0b8489c0184097518f9223de6895eea411eb0d6.png"><span class="tickerAt">AT</span><img alt="ATL" class="tickerLogo" src="/cdn-inline/a558f73371cf907ba9f42916cd5ae3c5dbabd9a88d806cfe2c8ec89216bf15fb.png"><span class="tickerTime">SUN 8:20 PM ET</span></div><div class="tickerGame"><img alt="BUF" class="tickerLogo" src="/cdn-inline/18470cafaf7df310a14245418f6294bbdd9bcb4363fd40322a801000f532632c.png"><span class="tickerAt">AT</span><img alt="LAR" class="tickerLogo" src="/cdn-inline/43772ab3979d81191850d1bf21dd29e12169394d6be37a08fac45cd60cb44d19.png"><span class="tickerTime">MON 8:15 PM ET</span></div></div><div aria-hidden="true" class="tickerSet"><div class="tickerGame"><img alt="TB" class="tickerLogo" src="/cdn-inline/7e81a17e015fd5e0283e739577c579dfa868ee9b8ad7529beb126ac680d19559.png"><span class="tickerAt">AT</span><img alt="DAL" class="tickerLogo" src="/cdn-inline/8ea4e4d5838626deb14950d3eb305dcc9d71a3f536f99165386976255173e008.png"><span class="tickerTime">THU 8:15 PM ET</span></div><div class="tickerGame"><img alt="PHI" class="tickerLogo" src="/cdn-inline/ff5ce0a8090c0051a22430b1b93a2829eab512d62668ef34f2def0b39de44fab.png"><span class="tickerAt">AT</span><img alt="JAX" class="tickerLogo" src="/cdn-inline/1604ec65a7d7042f742ca0d1a699076145becb38156e2ac063536ad9bd72c73b.png"><span class="tickerTime">SUN 9:30 AM ET</span></div><div class="tickerGame"><img alt="CLE" class="tickerLogo" src="/cdn-inline/2a4777502ca36280216c1f0bb58b488be23c29fb2f9e4de1f3e06e83f0a15af5.png"><span class="tickerAt">AT</span><img alt="NYJ" class="tickerLogo" src="/cdn-inline/5511072aa24c5bc4a7c989cdb9e1da4cd64f0e888dcdb51aa201ff9b4053d474.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="CHI" class="tickerLogo" src="/cdn-inline/08cf726a6603019a8397efe4a1217b77c87b217de11158375830257f15a5d5d0.png"><span class="tickerAt">AT</span><img alt="GB" class="tickerLogo" src="/cdn-inline/02ad8c127b409d0aab2f833595ee925eb9ec508fda6f9b6ae35f5142bab232fe.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="CIN" class="tickerLogo" src="/cdn-inline/44d50486b00e72d22dc724a61eb4b665eb8a0a1537165764dd7a44b310908222.png"><span class="tickerAt">AT</span><img alt="MIA" class="tickerLogo" src="/cdn-inline/2193522ebc15b8302c9274a8e3d8fd5c4c73c5acebd2c3d855a920151a078c1b.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="LV" class="tickerLogo" src="/cdn-inline/76c9f285f0ba2c653ff244fb0cf228decab28d3b7b94452577f859e52a3070e8.png"><span class="tickerAt">AT</span><img alt="NE" class="tickerLogo" src="/cdn-inline/363fc42db41a18f7516695fc6756d398d6727239845f59aa9637acf136e6661e.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="MIN" class="tickerLogo" src="/cdn-inline/6c379ca394e0f436255655f5f25405c0fa26efbc07b6d0eac936706a33de6cfa.png"><span class="tickerAt">AT</span><img alt="NO" class="tickerLogo" src="/cdn-inline/5f7326112793a5b691e39385208fb972f692a9d26ceca84c71c49d847ce6f576.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="HOU" class="tickerLogo" src="/cdn-inline/34dfe659aa9ff88d5b327a4ec79633569ea57f559c67870be43dae8dea636026.png"><span class="tickerAt">AT</span><img alt="TEN" class="tickerLogo" src="/cdn-inline/0f56005ccd78f194c6851531e7a98afc2d8f6c0ace74427fa2bc32f66f8b6c70.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="NYG" class="tickerLogo" src="/cdn-inline/accdefab797b892be36e0ea2689aaa061e04fe04f12a240d0a5c2e0b2436cbf5.png"><span class="tickerAt">AT</span><img alt="WSH" class="tickerLogo" src="/cdn-inline/88468433742c32773b98ae6f372ca8452e61f9d2759d608260cfacf37d6532bb.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="IND" class="tickerLogo" src="/cdn-inline/7fb0e49efed8fc79cac6d53a0ce85c2b85dc66010fcad4c1c0272953c9979fa8.png"><span class="tickerAt">AT</span><img alt="PIT" class="tickerLogo" src="/cdn-inline/96973376bc9cfb60c753c0f2df09dd5b0e0ecfa7e41302dbd756d71cf999842c.png"><span class="tickerTime">SUN 1:00 PM ET</span></div><div class="tickerGame"><img alt="DEN" class="tickerLogo" src="/cdn-inline/fd283e80696ee5239f368607ee81dbb2e581f3da5235f781d0e885f11e3bbefb.png"><span class="tickerAt">AT</span><img alt="LAC" class="tickerLogo" src="/cdn-inline/2119fae3d0f250b417288bc278c11b4335b1e511dca1e3509445633e75b75faa.png"><span class="tickerTime">SUN 4:05 PM ET</span></div><div class="tickerGame"><img alt="DET" class="tickerLogo" src="/cdn-inline/bbc8c0388f8b962bc710d21c009565c6e95a67f099801688b1042bbfffe1a543.png"><span class="tickerAt">AT</span><img alt="ARI" class="tickerLogo" src="/cdn-inline/6749725417fc355d09da4052576d7a3b3ae8cca33081d68c1c5b707ee8156f04.png"><span class="tickerTime">SUN 4:25 PM ET</span></div><div class="tickerGame"><img alt="SF" class="tickerLogo" src="/cdn-inline/f3c7ad46e55ce7cfdabe8ea338976adde79169fe60bbc7eb46a6a431dc2c0efd.png"><span class="tickerAt">AT</span><img alt="SEA" class="tickerLogo" src="/cdn-inline/f9018c03ad7ebbf17c508217803fe6d86fbc5a908e445030e5d8d6b13b819716.png"><span class="tickerTime">SUN 4:25 PM ET</span></div><div class="tickerGame"><img alt="BAL" class="tickerLogo" src="/cdn-inline/7944fa34c8971bb4a46e7ec0f0b8489c0184097518f9223de6895eea411eb0d6.png"><span class="tickerAt">AT</span><img alt="ATL" class="tickerLogo" src="/cdn-inline/a558f73371cf907ba9f42916cd5ae3c5dbabd9a88d806cfe2c8ec89216bf15fb.png"><span class="tickerTime">SUN 8:20 PM ET</span></div><div class="tickerGame"><img alt="BUF" class="tickerLogo" src="/cdn-inline/18470cafaf7df310a14245418f6294bbdd9bcb4363fd40322a801000f532632c.png"><span class="tickerAt">AT</span><img alt="LAR" class="tickerLogo" src="/cdn-inline/43772ab3979d81191850d1bf21dd29e12169394d6be37a08fac45cd60cb44d19.png"><span class="tickerTime">MON 8:15 PM ET</span></div></div></div></div></div>
+</div>
+
+
+<style>
+/* V12 — division bottom-row clipping fix */
+.divisions{
+  height:43.2% !important;
+  gap:.62% !important;
+}
+.divisionCard{
+  grid-template-rows:18% repeat(4,20.5%) !important;
+  padding-bottom:3px !important;
+}
+.divisionHead{
+  min-height:0 !important;
+}
+.teamrow{
+  min-height:0 !important;
+  padding-top:1px !important;
+  padding-bottom:1px !important;
+}
+.teamLogo{
+  width:33px !important;
+  height:20px !important;
+}
+.teamLogo img{
+  max-width:94% !important;
+  max-height:88% !important;
+  object-fit:contain !important;
+}
+.bracketSection{
+  height:27.6% !important;
+}
+.hunt{
+  height:11.2% !important;
+}
+.sectionTitle{
+  margin-top:.45% !important;
+  margin-bottom:.28% !important;
+}
+</style>
+<style>
+/* V13 — keep all playoff rows fully visible */
+.bracketSection{
+  height:30.8% !important;
+}
+.playoffGrid{
+  height:95% !important;
+}
+.confPanel{
+  padding:1.8% !important;
+}
+.seedBox{
+  min-height:23px !important;
+  padding-top:1px !important;
+  padding-bottom:1px !important;
+}
+.roundLabel{
+  margin:1.2% 0 .6% !important;
+}
+.matchup{
+  margin-bottom:1.2% !important;
+  gap:1px !important;
+}
+.hunt{
+  height:9.2% !important;
+}
+.huntGrid{
+  height:72% !important;
+}
+.huntCard{
+  padding:3.5% !important;
+}
+.huntLogo{
+  height:27px !important;
+}
+.ticker{
+  height:4.4% !important;
+}
+.sectionTitle{
+  margin-top:.30% !important;
+  margin-bottom:.18% !important;
+}
+</style>
+<style>
+/* V14 — broadcast typography + scrolling upcoming-games ticker */
+
+/* Broadcast-style typography */
+.board{
+  font-family:"Arial Narrow","Avenir Next Condensed","Roboto Condensed",
+              "Helvetica Neue Condensed",Arial,sans-serif !important;
+}
+.title{
+  font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Arial Black",sans-serif !important;
+  font-weight:400 !important;
+  letter-spacing:.075em !important;
+}
+.sectionTitle,
+.divisionHead,
+.confLabel,
+.huntLabel,
+.huntName,
+.seedName{
+  font-family:"Arial Narrow","Avenir Next Condensed","Roboto Condensed",
+              "Franklin Gothic Medium",Arial,sans-serif !important;
+  font-weight:800 !important;
+  letter-spacing:.075em !important;
+}
+.subtitle,
+.teamName,
+.record,
+.seedRecord,
+.tickerTime{
+  font-family:"Arial Narrow","Avenir Next Condensed","Roboto Condensed",
+              "Helvetica Neue",Arial,sans-serif !important;
+}
+
+/* Ticker */
+.ticker{
+  height:4.9% !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:linear-gradient(180deg,rgba(4,21,34,.96),rgba(2,12,21,.98)) !important;
+  border-top:1px solid #2f5f7c !important;
+  display:block !important;
+}
+.tickerViewport{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%);
+}
+.tickerTrack{
+  width:max-content;
+  height:100%;
+  display:flex;
+  align-items:center;
+  animation:nflTicker 72s linear infinite;
+  will-change:transform;
+}
+.tickerSet{
+  display:flex;
+  align-items:center;
+  height:100%;
+  flex-shrink:0;
+}
+.tickerGame{
+  height:100%;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 22px;
+  border-right:1px solid rgba(94,139,169,.35);
+  flex-shrink:0;
+}
+.tickerLogo{
+  width:30px;
+  height:24px;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.65));
+}
+.tickerAt{
+  font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;
+  font-size:clamp(7px,1.05vw,10px);
+  letter-spacing:.08em;
+  color:#93abc0;
+}
+.tickerTime{
+  margin-left:4px;
+  font-size:clamp(7px,1.05vw,10px);
+  font-weight:800;
+  letter-spacing:.035em;
+  color:#f4f8fb;
+  white-space:nowrap;
+}
+@keyframes nflTicker{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.ticker:hover .tickerTrack{animation-play-state:paused}
+
+/* Keep layout fit after ticker update */
+.hunt{height:8.8% !important}
+.huntGrid{height:78% !important}
+</style>
+<style>
+/* V15 — normalize standings logo footprint so nothing overlaps */
+.teamrow{
+  grid-template-columns:42px 1fr auto !important;
+  overflow:hidden !important;
+}
+.teamLogo{
+  width:38px !important;
+  height:20px !important;
+  overflow:hidden !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:none !important;
+}
+.teamLogo img{
+  width:auto !important;
+  height:auto !important;
+  max-width:32px !important;
+  max-height:16px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  display:block !important;
+  transform:none !important;
+}
+.teamName,
+.record{
+  position:relative !important;
+  z-index:2 !important;
+}
+
+/* V17 • Prominent Super Bowl centerpiece */
+.treeTrophy{
+  left:43.35%!important;
+  top:66.2%!important;
+  width:13.3%!important;
+  height:32.6%!important;
+  justify-content:flex-start!important;
+  gap:2.5%!important;
+  z-index:6!important;
+}
+.treeTrophy img{
+  max-width:84%!important;
+  max-height:77%!important;
+  width:auto!important;
+  height:auto!important;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.86)) drop-shadow(0 0 8px rgba(226,184,84,.18))!important;
+}
+.treeTrophy b{
+  font-size:clamp(6.2px,.96vw,8.6px)!important;
+  line-height:1.04!important;
+  letter-spacing:.075em!important;
+  color:#f1d47e!important;
+  text-shadow:0 2px 4px #000,0 0 8px rgba(226,184,84,.22)!important;
+}
+</style>
+</body></html>
