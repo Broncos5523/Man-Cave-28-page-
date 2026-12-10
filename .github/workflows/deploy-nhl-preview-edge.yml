@@ -30,7 +30,7 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           const url='https://man-cave-nhl-preview.broncos5523.workers.dev/game/2026020498';
-          const r=await fetch(url,{headers:{Origin:'https://broncos5523.github.io'}});
+          let r;for(let i=0;i<8;i++){r=await fetch(url,{headers:{Origin:'https://broncos5523.github.io'}});if(r.ok)break;console.log('Relay attempt',i+1,r.status);await new Promise(r=>setTimeout(r,5000))}
           if(!r.ok)throw Error('HTTP '+r.status);
           if(r.headers.get('access-control-allow-origin')!=='https://broncos5523.github.io')throw Error('CORS not correct');
           const d=await r.json();
