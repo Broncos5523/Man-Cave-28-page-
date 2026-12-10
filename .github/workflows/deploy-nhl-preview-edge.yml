@@ -1,0 +1,39 @@
+name: Deploy isolated NHL preview relay (free)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'nhl-preview-edge/**'
+      - '.github/workflows/deploy-nhl-preview-edge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test only the isolated NHL relay
+        run: node --test nhl-preview-edge/worker.test.mjs
+      - name: Deploy separate NHL Worker only
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Cloudflare deployment credentials unavailable'; exit 1; }
+          npx --yes wrangler@4 deploy --config nhl-preview-edge/wrangler.jsonc
+      - name: Verify real game and exact browser origin
+        run: |
+          node --input-type=module <<'JS'
+          const url='https://man-cave-nhl-preview.broncos5523.workers.dev/game/2026020498';
+          const r=await fetch(url,{headers:{Origin:'https://broncos5523.github.io'}});
+          if(!r.ok)throw Error('HTTP '+r.status);
+          if(r.headers.get('access-control-allow-origin')!=='https://broncos5523.github.io')throw Error('CORS not correct');
+          const d=await r.json();
+          if(String(d.play?.id)!=='2026020498'||!d.box||!d.rail)throw Error('Incomplete official NHL data bundle');
+          console.log('PASS official NHL browser bundle',d.play.awayTeam.abbrev,d.play.homeTeam.abbrev,d.play.plays.length);
+          JS

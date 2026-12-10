@@ -1,0 +1,6 @@
+{
+  "name": "man-cave-nhl-preview",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-17",
+  "workers_dev": true
+}
