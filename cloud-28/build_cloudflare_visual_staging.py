@@ -15,6 +15,7 @@ import threading
 import time
 import cbb_tournament_view
 import page4_patch
+from cloudflare_player_transport import local_player_transport
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
@@ -301,6 +302,10 @@ def main():
             if old not in player_js:
                 raise RuntimeError("Original approved player transport anchor changed: "+old)
             player_js=player_js.replace(old,new)
+        # The Cloudflare /state and /heartbeat handlers do not store anything.
+        # Preserve the original localStorage state and rotation, without spending
+        # a Worker invocation on every save and ten-second keepalive.
+        player_js=local_player_transport(player_js)
         if "const DUR=30000;" not in player_js:
             raise RuntimeError("Approved 30-second rotation duration changed")
         if "frame.src='/staging/boards/'" not in player_js:
