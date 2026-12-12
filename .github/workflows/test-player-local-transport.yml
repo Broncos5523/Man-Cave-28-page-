@@ -1,0 +1,26 @@
+name: Verify browser-local player transport
+on:
+  push:
+    branches: [main, fix/cloudflare-player-local-state]
+    paths:
+      - cloud-28/cloudflare_player_transport.py
+      - cloud-28/build_cloudflare_visual_staging.py
+      - cloud-28/tests/player-local-transport.test.mjs
+      - cloud-28/tests/fixtures/cloudflare-player-20261212.js
+      - .github/workflows/test-player-local-transport.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify local acknowledgements and unchanged player behavior
+        run: |
+          python3 -m py_compile cloud-28/cloudflare_player_transport.py cloud-28/build_cloudflare_visual_staging.py
+          node --test cloud-28/tests/player-local-transport.test.mjs
