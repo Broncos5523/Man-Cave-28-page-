@@ -15,6 +15,7 @@ import threading
 import time
 import cbb_tournament_view
 import page4_patch
+from staging_runtime_images import clone_staging_runtimes, rewrite_staging_script_links
 from cloudflare_player_transport import local_player_transport
 from urllib.error import HTTPError
 from urllib.request import urlopen
@@ -116,6 +117,7 @@ def main():
         raise RuntimeError("First run the verified Cloudflare static asset build")
     boards,ids=board_manifest()
     static_files=copy_approved_static_files()
+    staging_runtime_names,staging_image_helpers=clone_staging_runtimes(OUT)
     server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
     server.daemon_threads=True
     server.born=time.monotonic()
@@ -145,7 +147,8 @@ def main():
                 head=re.search(rb'<head\b[^>]*>',data,re.I)
                 if not head:
                     raise RuntimeError('Arizona nested app lacks expected head anchor')
-                bridge=(b'<script>window.__MC_PRODUCTION_BOARD="page4_arizona_cfb";</script>'
+                bridge=(b'<script src="/staging/espn-fetch-shim.js?v=deep-dive-r1"></script>'
+                        b'<script>window.__MC_PRODUCTION_BOARD="page4_arizona_cfb";</script>'
                         b'<script src="/staging/board-runtime-ancestor.js"></script>')
                 data=data[:head.end()]+bridge+data[head.end():]
             if rel.endswith('index-BpJce90E.js'):
@@ -205,6 +208,7 @@ def main():
                 raise RuntimeError("Page2 NFL original runtime link missing; do not fake readiness")
             if runtime_ref in response:
                 response=response.replace(runtime_ref,runtime_replacement)
+            response,_=rewrite_staging_script_links(response,staging_runtime_names)
             # Staging-only network shim runs BEFORE original inline scripts.
             # Original Gold Master stays untouched; fetch operations are
             # redirected solely to our strict same-origin Cloudflare relay.
@@ -221,7 +225,7 @@ def main():
             scripts=(
                 b'<script src="/production/spotlight-state.js"></script>'
                 b'<script src="/staging/board-standalone-host.js?v=standalone-r1"></script>'
-                b'<script src="/staging/espn-fetch-shim.js?v=preproxied-r3"></script>'
+                b'<script src="/staging/espn-fetch-shim.js?v=deep-dive-r1"></script>'
             )
             if b'/staging/espn-fetch-shim.js' in response:
                 raise RuntimeError("Duplicate Cloudflare preview shim: "+bid)
