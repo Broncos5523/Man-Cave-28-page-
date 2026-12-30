@@ -73,7 +73,7 @@ export function buildLeaders(base,sport,sources,teamsData){
       excluded:['unverified award/editorial projections'],contract:'Original v8l '+sport+' Page2 JSON'}};
 }
 export function buildFootballLeagueLeaders(base,data,teamsData){
-  sourceSeason(data,base.context.statsYear);
+  sourceSeason(data,base.context.statsYear,base.context.metricsSeasonType??2);
   const byId=new Map(base.standings.groups.flatMap(g=>g.entries).map(t=>[t.id,t]));
   const players=footballSpecs.map(([label,,field])=>{
     const category=data.leaders?.categories?.find(c=>c.name===field);
@@ -112,7 +112,8 @@ export function rankingsOf(data,ctx){
   need(number(data.requestedSeason?.year)===ctx.year,'College poll year mismatch');
   const poll=(data.rankings||[]).find(p=>p.name==='AP Top 25');
   need(number(poll?.season?.year)===ctx.year&&poll.ranks?.length>=25,'Current AP poll unavailable');
-  const projectionPoll=(data.rankings||[]).find(p=>/playoff/i.test(p.name||'')&&number(p.season?.year)===ctx.year&&new Date(p.date).getUTCMonth()>=7)||poll;
+  const seedPoll=ctx.mode==='postseason'?(data.rankings||[]).find(p=>p.name==='College Football Playoff Seedings'&&number(p.season?.year)===ctx.year):null;
+  const projectionPoll=seedPoll||(data.rankings||[]).find(p=>/playoff/i.test(p.name||'')&&number(p.season?.year)===ctx.year&&new Date(p.date).getUTCMonth()>=7)||poll;
   return {poll,projectionPoll,season:data.requestedSeason,url:'https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings'};
 }
 function conference(t,sport){
@@ -184,4 +185,31 @@ export function actualPlayoffs(base,sport,raw){
   matches.sort((a,b)=>a.conference.localeCompare(b.conference)||
     Math.min(...a.teams.map(t=>t.seed||999))-Math.min(...b.teams.map(t=>t.seed||999)));
   return {...base,postseason:unique,playoffs:{kind:'actual',season:base.context.statsYear,matches,sources:[]}};
+}
+
+/** Current CFP games only, never projected winners or unreported future matches. */
+export function actualCfp(base,archives){
+  const year=base.context.statsYear,teams=new Map(base.standings.groups.flatMap(g=>g.entries).map(t=>[t.id,t]));
+  const seedPoll=base.rankings.projectionPoll;
+  need(seedPoll?.name==='College Football Playoff Seedings'||seedPoll?.name==='Playoff Committee Rankings','CFP seed source unavailable');
+  const seeds=new Map(seedPoll.ranks.filter(r=>number(r.current)>=1&&number(r.current)<=12).map(r=>[String(r.team.id),number(r.current)]));
+  need(seeds.size===12&&new Set(seeds.values()).size===12,'CFP twelve-team seed source incomplete');
+  const events=new Map();
+  for(const raw of archives)for(const e of (raw.events||[]).map(normalizeEvent)){
+    if(!e||number(e.season.year)!==year||number(e.season.type)!==3||!/College Football Playoff/i.test(e.note))continue;
+    if(!seeds.has(e.away.id)||!seeds.has(e.home.id))continue;
+    events.set(e.id,e);
+  }
+  const matches=[];
+  for(const e of events.values()){
+    const stage=/first round/i.test(e.note)?'first':/quarterfinal/i.test(e.note)?'second':/semifinal/i.test(e.note)?'conference':/national championship/i.test(e.note)?'final':null;
+    if(!stage)continue;
+    const members=[e.away,e.home].map(t=>({...teams.get(t.id),...t,seed:seeds.get(t.id),score:e.state==='pre'?'':t.score}));
+    const winner=e.completed&&e.state==='post'?members.find(t=>t.winner):null;
+    if(e.completed)need(winner&&members.filter(t=>t.winner).length===1&&members.every(t=>number(t.score)!==null),'Unverified CFP final');
+    matches.push({stage,conference:'',teams:members,date:e.date,state:e.state,winner:winner?.id||null,summary:e.status,eventId:e.id});
+  }
+  need(matches.filter(m=>m.stage==='first').length===4,'Incomplete CFP first round');
+  need(matches.length<=11&&new Set(matches.map(m=>m.eventId)).size===matches.length,'Invalid CFP game count');
+  return {...base,postseason:[...events.values()],playoffs:{kind:'actual',season:year,matches,incomplete:matches.length<11,sources:[]}};
 }

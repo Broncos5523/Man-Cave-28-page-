@@ -8,12 +8,14 @@ export function buildCbbPage1(scoreboard,standings,rankings,tournament,now=new D
     'Current CBB regular season unavailable');
   const groups=standingsGroups(standings,year);
   need(groups.length===32&&groups.flatMap(g=>g.entries).length>=350,'Incomplete Division I standings');
-  const poll=(rankings.rankings||[]).find(p=>p.name==='AP Top 25');
+  const ap=(rankings.rankings||[]).find(p=>p.name==='AP Top 25');
+  const poll=ap||(rankings.rankings||[]).find(p=>p.name==='Coaches Poll');
+  // Do not substitute coaches rankings as AP. Only use the separately labeled current poll when AP is absent.
   need(number(rankings.requestedSeason?.year)===year&&number(poll?.season?.year)===year,
-    'AP poll season mismatch');
+    'Current ranking poll season mismatch');
   need(number(poll?.season?.type?.type)===2&&poll.ranks?.length===25&&
     new Set(poll.ranks.map(r=>String(r.team?.id))).size===25&&
-    poll.ranks.every(r=>r.team?.id&&number(r.current)>=1&&number(r.current)<=25),'Incomplete AP Top 25');
+    poll.ranks.every(r=>r.team?.id&&number(r.current)>=1&&number(r.current)<=25),'Incomplete current top 25 poll');
   const archiveYear=year-1;
   const postseason=(tournament.events||[]).map(normalizeEvent).filter(e=>e&&number(e.season.year)===archiveYear&&
     number(e.season.type)===3&&/ncaa men's basketball championship/i.test(e.note));
@@ -33,11 +35,11 @@ export function buildCbbPage1(scoreboard,standings,rankings,tournament,now=new D
     'Incomplete NCAA tournament rounds');
   const asOf=now.toISOString();
   return {board:'page1_cbb',context:{sport:'cbb',year,statsYear:year,label:`${year-1}–${String(year).slice(-2)}`,
-    mode:'season',seasonType:2,asOf},warnings:[],
+    mode:'season',seasonType:2,asOf},warnings:ap?[]:['AP poll unavailable; separately labeled Coaches Poll shown'],
     rankings:{poll,projectionPoll:poll,season:rankings.requestedSeason,url:'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/rankings'},
     standings:{groups,season:standings.season,url:'https://site.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings'},
     postseason,ticker:ticker||tickerFromEvents((scoreboard.events||[]).map(normalizeEvent),now),
     playoffs:{kind:'actual',season:archiveYear,matches,sources:[]},
-    sources:[],fetchedAt:asOf,dataState:'current',migration:{sections:['AP25','Division I standings','last completed NCAA tournament','ticker'],
+    sources:[],fetchedAt:asOf,dataState:'current',migration:{sections:[ap?'AP25':'Coaches Poll (AP unavailable)','Division I standings','last completed NCAA tournament','ticker'],
       excluded:['unverified bracketology projections'],contract:'Original v8l CBB Page1 JSON'}};
 }

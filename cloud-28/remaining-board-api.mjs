@@ -1,5 +1,5 @@
 import {requireData as need,number} from './board-contract-common.mjs';
-import {sports,favorites,leaderSpecs,contextOf,baseFeed,buildLeaders,buildFootballLeagueLeaders,buildSnapshot,rankingsOf,projectionOf,actualPlayoffs} from './remaining-board-contracts.mjs';
+import {sports,favorites,leaderSpecs,contextOf,baseFeed,buildLeaders,buildFootballLeagueLeaders,buildSnapshot,rankingsOf,projectionOf,actualPlayoffs,actualCfp} from './remaining-board-contracts.mjs';
 const aliases={celtics:'nba',bruins:'nhl',redsox:'mlb',fever:'wnba',arizona_cfb:'cfb',arizona_cbb:'cbb'};
 export const remainingBoardIds=['page1_nhl','page1_mlb','page1_wnba','page1_cfb',
   'page2_nhl','page2_mlb','page2_wnba','page2_cfb','page2_cbb',
@@ -33,11 +33,13 @@ export async function remainingBoard(request,ctx,readJson,gameWindow){
     let base=baseFeed(board,sport,scoreboard,standings,ticker);
     if(page==='page1'){
       if(sport==='cfb'){
-        need(context.mode==='season','CFB postseason adapter requires a verified playoff archive');
         base.rankings=rankingsOf(await read(root+'/rankings?season='+context.year),context);
       }
       if(context.mode==='season')base.playoffs=projectionOf(base,sport);
-      else if(['mlb','wnba'].includes(sport)){
+      else if(sport==='cfb'&&context.mode==='postseason'){
+        const archive=await Promise.all([String(context.year)+'12',String(context.year+1)+'01'].map(date=>read(root+'/scoreboard?dates='+date+'&groups=80&limit=1000&seasontype=3')));
+        base=actualCfp(base,archive);
+      }else if(['mlb','wnba'].includes(sport)){
         // ESPN's MLB range form returns HTTP 400; verified YYYYMM queries
         // cover October/November without dozens of per-date subrequests.
         const archives=await Promise.all((sport==='mlb'?[
@@ -53,6 +55,11 @@ export async function remainingBoard(request,ctx,readJson,gameWindow){
       const pages=number(first.pagination?.pages)||1;need(pages>=1&&pages<=9,'Unexpected ESPN team-stat pagination');
       const others=await Promise.all(Array.from({length:pages-1},(_,i)=>read(common+'byteam?'+query+(i+2))));
       for(const data of others)need(number(data.requestedSeason?.year)===context.statsYear,'Team-stat page season mismatch');
+      if(sport==='cfb'&&context.mode==='postseason'){
+        const sourceType=number(first.requestedSeason?.type?.type??first.requestedSeason?.type);
+        need(sourceType===2||sourceType===3,'Unverified football statistics feed phase');
+        base.context.metricsSeasonType=sourceType;
+      }
       const teamsData={...first,teams:[...(first.teams||[]),...others.flatMap(d=>d.teams||[])]};
       // CBB's provider advertises 554 paginated records but only publishes 400
       // rows; page 2 can be empty. Resolve any missing D-I schools from their

@@ -67,9 +67,9 @@ export function tickerFromEvents(events,now=new Date()){
   const upcoming=values.filter(e=>e.state==='pre'&&Date.parse(e.date)>=start&&Date.parse(e.date)<=start+7*day);
   return {events:values,selected:[...finals,...upcoming],selection:'finals-upcoming',asOf};
 }
-export function sourceSeason(data,year){
+export function sourceSeason(data,year,type=2){
   const s=data?.requestedSeason;
-  requireData(number(s?.year)===year&&number(s?.type?.type??s?.type)===2,'Statistics season/type mismatch');
+  requireData(number(s?.year)===year&&number(s?.type?.type??s?.type)===type,'Statistics season/type mismatch');
 }
 export function statisticRows(data){
   // Some ESPN definitions repeat a category without names. Keep the first

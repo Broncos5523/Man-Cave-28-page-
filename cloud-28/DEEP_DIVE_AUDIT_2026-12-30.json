@@ -1,0 +1,476 @@
+{
+  "checkedAt": "2026-12-30T17:16:20Z",
+  "deployedEntry": "https://man-cave-28-page.broncos5523.workers.dev/staging/tv3.html?rotate=ccw",
+  "sourceRevision": "d19de552f7630c4b5138094687e21ab7c2f33398",
+  "status": "Audit only; no production changes; individual pages, images/fonts blocked intentionally to limit usage, not physical TV full cycle",
+  "pageCount": 28,
+  "ready": 28,
+  "httpErrorsOnPages": 16,
+  "fetchRequests": 409,
+  "rows": [
+    {
+      "id": "page2_nfl",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 3,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "LEAGUE\nLEADERS\n2026 LIVE\nINDIVIDUAL LEADERS\n2026 LIVE • ESPN LEADERS\nPASSING YARDS\nNFL #1\nJORDAN LOVE\nGreen Bay Packers\n4,147\nPASS YDS\n2026 REGULAR SEASON • ESPN\nPASSING TOUCHDOWNS\nNFL #1\nJOE BURROW\nCincinnati Bengals\n36\nPASS TD\n2026 REGULA",
+      "nested": false
+    },
+    {
+      "id": "page1_nfl",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 3,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "MAN CAVE SPORTS SNAPSHOT\nNFL • STANDINGS & PLAYOFF WATCH\nDIVISION STANDINGS\nAFC EAST\nBills\n13-2\nPatriots\n8-7\nJets\n6-9\nDolphins\n1-14\nNFC EAST\nGiants\n8-6-1\nCommanders\n7-7-1\nCowboys\n5-10\nEagles\n4-11\nAFC NORTH\nBengals\n10-5\nSteelers\n8-6-1\nBrowns",
+      "nested": false
+    },
+    {
+      "id": "page3_broncos",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 38,
+      "httpErrors": 32,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Ffootball%2Fleagues%2Fnfl%2Fseasons%2F2026%2Ftypes%2F2%2Fteams%2F2%2Fstatistics",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Ffootball%2Fleagues%2Fnfl%2Fseasons%2F2026%2Ftypes%2F2%2Fteams%2F3%2Fstatistics",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Ffootball%2Fleagues%2Fnfl%2Fseasons%2F2026%2Ftypes%2F2%2Fteams%2F1%2Fstatistics",
+          "status": 502
+        }
+      ],
+      "visibleTextSample": "MAN CAVE\nSPORTS BOOK\n5280\n•\nBRONCOS COUNTRY\n•\nMILE HIGH SALUTE\nTEAM SNAPSHOT\n5280\nDENVER BRONCOS\n11-4\nRECORD\n#1\nAFC WEST\n#2\nAFC SEED\nL1\nSTREAK\nLAST GAME\n24\n@\n20\nDEC 25 · 4:30 PM ET · FINAL\nNEXT GAME\n@\nJAN 3 · 8:20 PM ET\nGillette Stadium\nLAS",
+      "nested": false
+    },
+    {
+      "id": "page2_nba",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "LEAGUE\nLEADERS\n2025–26 FINAL\nINDIVIDUAL LEADERS\nNBA REGULAR SEASON • QUALIFIED LEADERS\nPOINTS / GAME\nNBA #1\nLUKA DONCIC\nLos Angeles Lakers\n36.2\nPPG\n2025–26 FINAL • SCORING LEADER\nREBOUNDS / GAME\nNBA #1\nKARL-ANTHONY TOWNS\nNew York Knicks\n13.",
+      "nested": false
+    },
+    {
+      "id": "page1_nba",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "MAN CAVE SPORTS SNAPSHOT\nNBA • STANDINGS & PLAYOFF WATCH\nREGULAR SEASON\n2026–27 LIVE STANDINGS\nTOP 6 PLAYOFFS • 7–10 PLAY-IN\nEASTERN CONFERENCE\nW-L\n1\nCeltics\n24-8\n2\n76ers\n22-11\n3\nHeat\n20-13\n4\nHawks\n19-13\n5\nPistons\n19-13\n6\nMagic\n17-15\n7\nKnic",
+      "nested": false
+    },
+    {
+      "id": "page4_broncos",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 118,
+      "httpErrors": 48,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/migration-api/nfl/season-stats?season=2026&athlete=4035662&team=7",
+          "status": 503
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/migration-api/nfl/season-stats?season=2026&athlete=5159802&team=7",
+          "status": 503
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/migration-api/nfl/season-stats?season=2026&athlete=4868598&team=7",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "MAN CAVE\nSPORTS BOOK\n5280\n•\nBRONCOS COUNTRY\n•\nMILE HIGH SALUTE\nPLAYER STATS\n5280\nDENVER BRONCOS\nPLAYER SPOTLIGHT\nJAYLEN\nWADDLE\nWR • #17\nREC\n55\nREC YDS\n615\nREC TD\n3\nTEAM LEADERS\n2026 SEASON\nPASSING\nBO NIX\nQB\n3,333\nYDS\nRUSHING YARDS\nJONAH COL",
+      "nested": false
+    },
+    {
+      "id": "page3_celtics",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 67,
+      "httpErrors": 61,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/api/board/page3_celtics",
+          "status": 503
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Fbasketball%2Fleagues%2Fnba%2Fseasons%2F2027%2Ftypes%2F2%2Fteams%2F1%2Fstatistics",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Fbasketball%2Fleagues%2Fnba%2Fseasons%2F2027%2Ftypes%2F2%2Fteams%2F2%2Fstatistics",
+          "status": 502
+        }
+      ],
+      "visibleTextSample": "TEAM SNAPSHOT\nBOSTON CELTICS\n18\nBANNER 18\n24-8\nRECORD\n#1\nATLANTIC\n#1\nEAST SEED\nW12\nSTREAK\nLAST GAME\n120\nAT\n134\nDec 28, 8:00 PM ET\nCELTICS WIN\nNEXT GAME\nAT\nDec 30, 8:00 PM ET\nUnited Center\nLAST 5 GAMES\n144–129\nW\n118–115\nW\n107–104\nW\n131–85\nW\n",
+      "nested": false
+    },
+    {
+      "id": "page4_celtics",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 12,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/production/api/page4-live?board=page4_celtics&time=1798650687847",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "TEAM SNAPSHOT\nBOSTON CELTICS\n18\nBANNER 18\nPLAYER SPOTLIGHT\nC\nPAYTON\nPRITCHARD\nG • #11\nPTS\n17.0\nAST\n5.2\n3PM\n2.7\nTEAM LEADERS\nJB\nPOINTS LEADER\nJAYLEN BROWN\nG\n28.7\nPPG\nNQ\nREBOUNDS LEADER\nNEEMIAS QUETA\nC\n8.4\nRPG\nDW\nASSISTS LEADER\nDERRICK WHITE\n",
+      "nested": false
+    },
+    {
+      "id": "page1_nhl",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "MAN CAVE SPORTS SNAPSHOT\nNHL STANDINGS & PLAYOFF RECAP\n2026–27 SEASON • CURRENT PLAYOFF PROJECTION\nCONFERENCE STANDINGS\nCURRENT SNAPSHOT • BOSTON HIGHLIGHTED • NHL OFFICIAL ORDER\n#\nEASTERN CONFERENCE\nW-L-OT\nPTS\n1\nHurricanes\n30-6-3\n63\n2\nDevi",
+      "nested": false
+    },
+    {
+      "id": "page2_nhl",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "LEAGUE\nLEADERS\n2026–27 LIVE\nINDIVIDUAL LEADERS\n2026–27 LIVE • ESPN LEADERS\nPOINTS\nNHL T-1\nCONNOR MCDAVID\nOilers\n87\nPTS\n2026–27 REGULAR SEASON • ESPN\nGOALS\nNHL T-1\nLEON DRAISAITL\nOilers\n32\nGOALS\n2026–27 REGULAR SEASON • ESPN\nASSISTS\nNHL T-1\n",
+      "nested": false
+    },
+    {
+      "id": "page3_bruins",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 4,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fapi.nhle.com%2Fstats%2Frest%2Fen%2Fteam%2Fsummary%3FisAggregate%3Dfalse%26isGame%3Dfalse%26start%3D0%26limit%3D100%26factCayenneExp%3DgamesPlayed%253E%253D1%26cayenneExp%3DseasonId%253D20262027%2520and%2520gameTypeId%253D2",
+          "status": 502
+        }
+      ],
+      "visibleTextSample": "TEAM SNAPSHOT\nBOSTON BRUINS\nTD GARDEN · BOSTON, MASSACHUSETTS · BUILT BY BOSTON\n21-17-1\nRECORD\n2026-27 · LIVE\n#6\nATLANTIC\nDIVISION RANK\n#10\nEAST SEED\nCONFERENCE RANK\nW2\nSTREAK\nCURRENT\nLAST GAME\n4\n@\n1\nDEC 27 · 7:00 PM ET · FINAL\nBRUINS WIN\nN",
+      "nested": false
+    },
+    {
+      "id": "page4_bruins",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 28,
+      "httpErrors": 2,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fapi.nhle.com%2Fstats%2Frest%2Fen%2Fskater%2Frealtime%3FisAggregate%3Dfalse%26isGame%3Dfalse%26sort%3D%255B%257B%2522property%2522%3A%2522playerId%2522%2C%2522direction%2522%3A%2522ASC%2522%257D%255D%26start%3D0%26limit%3D100%26cayenneExp%3DseasonId%253D20262027%2520and%2520gameTypeId%253D2%2520and%2520teamId%253D6",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fapi.nhle.com%2Fstats%2Frest%2Fen%2Fteam%2Fsummary%3FisAggregate%3Dfalse%26isGame%3Dfalse%26start%3D0%26limit%3D100%26factCayenneExp%3DgamesPlayed%253E%253D1%26cayenneExp%3DseasonId%253D20262027%2520and%2520gameTypeId%253D2",
+          "status": 502
+        }
+      ],
+      "visibleTextSample": "TEAM SNAPSHOT\nBOSTON BRUINS\nTD GARDEN · BOSTON, MASSACHUSETTS · BUILT BY BOSTON\nPLAYER SPOTLIGHT\nDAVID\nPASTRNAK\nRW • #88\nG\n12\nA\n27\nPTS\n39\nTEAM LEADERS\nFM\nF. MINTEN\nC\nGOALS\n13\nDP\nD. PASTRNAK\nR\nASSISTS\n27\nDP\nD. PASTRNAK\nR\nPOINTS\n39\nWB\nW. BORG",
+      "nested": false
+    },
+    {
+      "id": "page1_mlb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "MAN CAVE SPORTS SNAPSHOT\nMLB STANDINGS & POSTSEASON\nFINAL 2026 DIVISION STANDINGS • 2026 POSTSEASON RECAP\nMLB\nDIVISION STANDINGS\nREGULAR SEASON FINAL\nAMERICAN LEAGUE • EAST\nTB\nRays\n98-64\nNYY\nYankees\n93-68\nBOS\nRed SoxFAVORITE\n87-75\nBAL\nOriol",
+      "nested": false
+    },
+    {
+      "id": "page3_redsox",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 6,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "TEAM SNAPSHOT\nBOSTON RED SOX\nFENWAY PARK · BOSTON, MASSACHUSETTS · THE SOUL OF BOSTON\n87-75\nRECORD\n2026 · FINAL\n#3\nAL EAST\nDIVISION RANK\n#5\nAL SEED\nWILD CARD\nL1\nSTREAK\nPOSTSEASON\nLAST GAME\n2\nAT\n9\nSEP 30 · FINAL\nRED SOX LOSS · AL WILD CARD\nN",
+      "nested": false
+    },
+    {
+      "id": "page2_mlb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "LEAGUE\nLEADERS\n2026 FINAL\nINDIVIDUAL LEADERS\n2026 FINAL • ESPN LEADERS\nHOME RUNS\nMLB T-1\nKYLE SCHWARBER\nPhiladelphia Phillies\n45\nHR\n2026 FINAL • ESPN\nBATTING AVERAGE\nMLB #1\nYORDAN ALVAREZ\nHouston Astros\n.316\nAVG\n2026 FINAL • ESPN\nRUNS BATTE",
+      "nested": false
+    },
+    {
+      "id": "page1_wnba",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "MAN CAVE SPORTS SNAPSHOT\nWNBA STANDINGS & PLAYOFFS\nFINAL 2026 CONFERENCE STANDINGS • 2026 POSTSEASON RECAP\nCONFERENCE STANDINGS\nREGULAR SEASON FINAL\nEASTERN CONFERENCE\n1\nATL\nAtlanta Dream\n30-14\n2\nWAS\nWashington Mystics\n28-16\n3\nIND\nIndiana F",
+      "nested": false
+    },
+    {
+      "id": "page2_wnba",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "LEAGUE\nLEADERS\n2026 FINAL\nINDIVIDUAL LEADERS\n2026 FINAL • ESPN LEADERS\nPOINTS / GAME\nWNBA #1\nA'JA WILSON\nLas Vegas Aces\n26.2\nPPG\n2026 FINAL • ESPN\nREBOUNDS / GAME\nWNBA #1\nANGEL REESE\nAtlanta Dream\n12.1\nRPG\n2026 FINAL • ESPN\nASSISTS / GAME\nW",
+      "nested": false
+    },
+    {
+      "id": "page4_redsox",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 11,
+      "httpErrors": 0,
+      "sampleFailures": [],
+      "visibleTextSample": "TEAM SNAPSHOT\nBOSTON RED SOX\nFENWAY PARK · BOSTON, MASSACHUSETTS · THE SOUL OF BOSTON\nPLAYER SPOTLIGHT\nCEDDANNE\nRAFAELA\nCF • #3\nAVG\n.285\nHR\n16\nRBI\n70\nTEAM LEADERS\nCR\nC. RAFAELA\nCF • #3\nBATTING AVG\n.285\nWC\nW. CONTRERAS\n1B • #40\nHOME RUNS\n27\n",
+      "nested": false
+    },
+    {
+      "id": "page3_fever",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 5,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/api/board/page3_fever",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "WNBA\nTEAM SNAPSHOT\nINDIANA FEVER\nGAINBRIDGE FIELDHOUSE · INDIANAPOLIS, INDIANA\n28-16\nRECORD · 2026\n#2\nEAST\n#6\nPLAYOFF SEED\nL1\nSTREAK\nLAST GAME\n83\nAT\n94\nOCT 1 · FINAL\nWNBA PLAYOFFS · FIRST ROUND · FINAL\nNEXT GAME\nSEASON COMPLETE\n2027 SCHEDUL",
+      "nested": false
+    },
+    {
+      "id": "page4_fever",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 19,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/production/api/page4-live?board=page4_fever&time=1798650848210",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "TEAM SNAPSHOT\nINDIANA FEVER\nGAINBRIDGE FIELDHOUSE · INDIANAPOLIS, INDIANA\nPLAYER SPOTLIGHT\nCAITLIN\nCLARK\nG • #22\nPTS\n16.5\nAST\n8.8\n3PM\n2.2\nTEAM LEADERS\nKM\nPOINTS LEADER\nKELSEY MITCHELL\nG\n20.2\nPPG\nAB\nREBOUNDS LEADER\nALIYAH BOSTON\nF/C\n8.2\nRPG\n",
+      "nested": false
+    },
+    {
+      "id": "page1_cfb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 1,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/api/board/page1_cfb",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "MAN CAVE SPORTS SNAPSHOT\nCOLLEGE FOOTBALL TOP 25 & PLAYOFF\n2026 AP TOP 25 • IF THE PLAYOFF STARTED TODAY\nAP TOP 25\nCURRENT POLL • OCTOBER 4, 2026\n#\nRANK 1–13\nREC\nCONF\n1\nTexas\n4-0\nSEC\n2\nGeorgia\n5-0\nSEC\n3\nNotre Dame\n5-0\nIND\n4\nMiami\n5-0\nACC\n5\n",
+      "nested": false
+    },
+    {
+      "id": "page4_arizona_cfb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 18,
+      "httpErrors": 7,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Ffootball%2Fleagues%2Fcollege-football%2Fseasons%2F2026%2Ftypes%2F2%2Fathletes%2F4801717%2Fstatistics%3Flang%3Den%26region%3Dus",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Ffootball%2Fleagues%2Fcollege-football%2Fseasons%2F2026%2Ftypes%2F2%2Fathletes%2F4891198%2Fstatistics%3Flang%3Den%26region%3Dus",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Ffootball%2Fleagues%2Fcollege-football%2Fseasons%2F2026%2Ftypes%2F2%2Fathletes%2F5119569%2Fstatistics%3Flang%3Den%26region%3Dus",
+          "status": 502
+        }
+      ],
+      "visibleTextSample": "",
+      "nested": true
+    },
+    {
+      "id": "page3_arizona_cfb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 8,
+      "httpErrors": 5,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Ffootball%2Fleagues%2Fcollege-football%2Fseasons%2F2026%2Ftypes%2F2%2Fteams%2F12%2Fstatistics",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsite.api.espn.com%2Fapis%2Fsite%2Fv2%2Fsports%2Ffootball%2Fcollege-football%2Fstandings%3Fgroups%3D4",
+          "status": 502
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/api/board/page3_arizona_cfb",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "TEAM\nSNAPSHOT\nARIZONA WILDCATS\nARIZONA STADIUM · TUCSON, ARIZONA · BEAR DOWN\n5–1\nRECORD\n#6\nBIG 12 RANK\n#15\nAP RANK\nW4\nSTREAK\nLAST GAME\n52\nAT\n31\nOCT 10 · FINAL\nARIZONA WIN\nNEXT GAME\n—\nAT\n—\nOCT 24 · TBD\nARIZONA STADIUM · TUCSON\nLAST 5 GAMES\n1",
+      "nested": false
+    },
+    {
+      "id": "page2_cfb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 12,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/api/board/page2_cfb",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "LEAGUE\nLEADERS\n2026 • THROUGH OCT 13\nINDIVIDUAL LEADERS\nFBS REGULAR SEASON • THROUGH OCTOBER 13\nPASSING YARDS\nFBS #1\nBRADEN ATKINSON\nOREGON STATE\n2,257\nPASS YDS\n2026 THROUGH OCT 13 • PASSING LEADER\nPASSING TOUCHDOWNS\nFBS #1\nBRADEN ATKINSON\n",
+      "nested": false
+    },
+    {
+      "id": "page1_cbb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 12,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/api/board/page1_cbb",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "MAN CAVE SPORTS SNAPSHOT\nCOLLEGE BASKETBALL RANKINGS & TOURNAMENT WATCH\n2026–27 SEASON • RANKINGS & 2027 TOURNAMENT WATCH\nPRESEASON POWER 25\n2026–27 PRESEASON SNAPSHOT\n1\nFLORIDA\n2\nDUKE\n3\nMICHIGAN STATE\n4\nILLINOIS\n5\nUCONN\n6\nARIZONA\n7\nTENNESS",
+      "nested": false
+    },
+    {
+      "id": "page2_cbb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 3,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/production/api/draft-watch-stats?ts=1798650897873",
+          "status": 503
+        }
+      ],
+      "visibleTextSample": "COLLEGE BASKETBALL\nLEAGUE\nLEADERS\n2026–27 LIVE\nINDIVIDUAL LEADERS\n2026–27 LIVE • ESPN LEADERS\nPOINTS / GAME\nNCAA #1\nLARRY JOHNSON\nMcNeese Cowboys\n26.8\nPPG\n2026–27 REGULAR SEASON • ESPN\nREBOUNDS / GAME\nNCAA #1\nDEMETRIUS LILLEY\nBinghamton Bea",
+      "nested": false
+    },
+    {
+      "id": "page3_arizona_cbb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 12,
+      "httpErrors": 1,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Fbasketball%2Fleagues%2Fmens-college-basketball%2Fseasons%2F2026%2Ftypes%2F2%2Fteams%2F12%2Fstatistics",
+          "status": 502
+        }
+      ],
+      "visibleTextSample": "TEAM\nSNAPSHOT\nARIZONA WILDCATS\nMcKALE CENTER · TUCSON, ARIZONA · BEAR DOWN\nA PLAYER'S PROGRAM · PAST → PRESENT\nBTFD\n12-2\nRECORD · PRE\n#1\nBIG 12 · 2025-26 FINAL\n#10\nNATIONAL RANK · 2025-26 FINAL\nW4\nSTREAK · PRE\nLAST GAME\nUIW\n61\n@\nARIZ\n91\nDEC",
+      "nested": false
+    },
+    {
+      "id": "page4_arizona_cbb",
+      "http": 200,
+      "ready": true,
+      "active": true,
+      "errors": [],
+      "fetchCount": 21,
+      "httpErrors": 2,
+      "sampleFailures": [
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/production/api/page4-live?board=page4_arizona_cbb&time=1798650943719",
+          "status": 503
+        },
+        {
+          "url": "https://man-cave-28-page.broncos5523.workers.dev/proxy?url=https%3A%2F%2Fsports.core.api.espn.com%2Fv2%2Fsports%2Fbasketball%2Fleagues%2Fmens-college-basketball%2Fseasons%2F2026%2Ftypes%2F2%2Fteams%2F12%2Fstatistics",
+          "status": 502
+        }
+      ],
+      "visibleTextSample": "TEAM\nSNAPSHOT\nARIZONA WILDCATS\nMcKALE CENTER · TUCSON, ARIZONA · BEAR DOWN\nA PLAYER'S PROGRAM · PAST → PRESENT\nBTFD\nPLAYER SPOTLIGHT\nDEREK\nDIXON\nG • #7\nPTS\n6.5\nAST\n2.7\n3PM\n1.5\nTEAM LEADERS\nBB\nPOINTS LEADER\nBRAYDEN BURRIES\nG\n16.1\nPPG\nTA\nREBO",
+      "nested": false
+    }
+  ]
+}

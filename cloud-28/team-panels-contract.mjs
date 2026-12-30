@@ -3,7 +3,7 @@ const fmt=(v,kind)=>kind==='int'?v.toLocaleString('en-US',{maximumFractionDigits
   kind==='pct'?v.toFixed(1)+'%':kind==='signed'?(v>=0?'+':'')+v.toFixed(1):
   kind==='two'?v.toFixed(2):kind==='baseball'?v.toFixed(3).replace(/^0/,''):v.toFixed(1);
 export function buildTeamPanels(base,data,sport,advanced=[]){
-  const year=number(base.context?.statsYear);sourceSeason(data,year);
+  const year=number(base.context?.statsYear);sourceSeason(data,year,sport==='cfb'?(base.context.metricsSeasonType??2):2);
   const clubs=(base.standings?.groups||[]).flatMap(g=>g.entries||[]),byId=new Map(clubs.map(t=>[t.id,t]));
   const rows=statisticRows(data).map(({row,stats})=>({team:byId.get(String(row.team?.id)),stats})).filter(t=>t.team);
   need(rows.length===clubs.length&&new Set(rows.map(t=>t.team.id)).size===clubs.length,'Incomplete league team statistics');

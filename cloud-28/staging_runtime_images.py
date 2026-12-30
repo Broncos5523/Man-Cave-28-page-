@@ -70,6 +70,29 @@ STATUS_VISIBLE = b"""function report(ok,message) {
     badge.textContent=/LAST-GOOD/.test(message)?'CACHED DATA - '+(Number.isFinite(stamp)?new Date(stamp).toLocaleString():'TIME UNKNOWN'):'LIVE SOURCE UNAVAILABLE - VERIFY STATS';
   }"""
 
+
+# The provider may omit the AP poll while returning the separately labeled
+# Coaches poll. Do not relabel Coaches as AP or invent AP ranks.
+CBB1_RUNTIME = "runtime_cbb_p1_v7k.js"
+CFB_RUNTIMES = {"runtime_cfb_p1_v7w.js","runtime_cfb_p2_v8f.js","runtime_cfb_p3_v7x.js"}
+def patch_college_labels(updated: bytes, filename: str):
+    if filename == CBB1_RUNTIME:
+        original = b"AP RANKINGS + LAST COMPLETED TOURNAMENT"
+        if updated.count(original) < 1:
+            raise RuntimeError("CBB recap label anchor changed")
+        updated = updated.replace(original, b"${feed.rankings?.poll?.name==='Coaches Poll'?'COACHES POLL - AP UNAVAILABLE':'AP RANKINGS'} + LAST COMPLETED TOURNAMENT")
+        updated = updated.replace(b"${ownRank} AP", b"${ownRank} ${feed.rankings?.poll?.name==='Coaches Poll'?'COACHES':'AP'}")
+    if filename in CFB_RUNTIMES:
+        # Source type 3 denotes the provider's postseason statistics feed;
+        # never describe it as verified regular season statistics.
+        updated = updated.replace(b"${finalLeaders?'FINAL':'REGULAR SEASON'}", b"${finalLeaders?'FINAL':feed.context.metricsSeasonType===3?'POSTSEASON FEED':'REGULAR SEASON'}")
+        updated = updated.replace(b"${finalLeaders?'FINAL':'LIVE'}", b"${finalLeaders?'FINAL':feed.context.metricsSeasonType===3?'POSTSEASON FEED':'LIVE'}")
+        updated = updated.replace(b"['preseason','offseason'].includes(feed.context.mode)?'FINAL':'LIVE'", b"['preseason','offseason'].includes(feed.context.mode)?'FINAL':feed.context.metricsSeasonType===3?'POSTSEASON FEED':'LIVE'")
+        if filename == "runtime_cfb_p1_v7w.js":
+            updated=updated.replace(b"feed.context.mode==='postseason'?'CURRENT PLAYOFF STATUS':'LAST COMPLETED PLAYOFFS'", b"feed.context.mode==='postseason'?(feed.playoffs?.incomplete?'REPORTED CFP MATCHUPS - OTHERS TBD':'CURRENT PLAYOFF STATUS'):'LAST COMPLETED PLAYOFFS'")
+    return updated
+
+
 # Rewrite only named JavaScript references in generated STAGING board HTML.
 # No JS prototype overrides, DOM watchers, injected widgets, CSS or HTML art.
 RUNTIME_REF = re.compile(
@@ -100,6 +123,7 @@ def clone_staging_runtimes(output: Path):
             updated = updated.replace(STATUS_ORIGINAL, STATUS_VISIBLE, 1)
         if path.name == NBA2_RUNTIME:
             updated = patch_nba2_labels(updated)
+        updated = patch_college_labels(updated, path.name)
         if count:
             replaced += 1
         (dest / path.name).write_bytes(updated)
